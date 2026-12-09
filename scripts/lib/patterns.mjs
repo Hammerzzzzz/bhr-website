@@ -124,6 +124,17 @@ const compositions = {
       rect(600, 600, 200, 200, C.teal),
     ],
   },
+  // Fields, hill and sun — farms, estates and rural land.
+  agriculture: {
+    ground: C.navy,
+    draw: () => [
+      circle(1000, 200, 100, C.amber),
+      tri([[0, 600], [300, 300], [600, 600]], C.teal),
+      rect(0, 600, 600, 200, C.sea),
+      rect(600, 500, 600, 300, C.teal),
+      rect(600, 600, 600, 100, C.sea),
+    ],
+  },
 };
 
 export const patternSlugs = Object.keys(compositions);

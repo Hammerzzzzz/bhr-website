@@ -28,6 +28,14 @@ Node 18+ is required. There are no npm packages to install.
 
 **Add a person:** add an entry to `src/data/team.json` and their photos as `public/images/Experts/<id>_Thumb.jpg` and `<id>_Profile.jpg`, then add their `id` to the relevant service’s `team` list.
 
+## Features to know about
+
+- **Instant conveyancing quote** (`/conveyancing-quote/`): calculated in the browser from `src/data/fees.json`, which mirrors the published cost guide. **When prices change, update both `fees.json` and `src/content/pages/costs-conveyancing.md`.**
+- **Client reviews**: scores and quotes in `site.json → reviews` (from ReviewSolicitors). If the firm gets ReviewSolicitors' official widget code, paste it into `reviews.widget` and it replaces the static quotes everywhere.
+- **FAQs**: in `services.json → faqs` for each service, also output as FAQ structured data for Google.
+- **Quick exit**: shown on the Divorce & Family page and family articles. It opens a neutral site and replaces the page in the browser's history (the Esc key works too).
+- **Callback time slots**: the visitor picks a weekday and time window; this goes into the email or form submission.
+
 ## Images
 
 Images and PDF guides are downloaded from the current brewerhardingrowe.com by `scripts/fetch-images.mjs` (it skips files that already exist). The Render build runs this automatically, but **before the old site is switched off, run `npm run images` locally and commit `public/`** so the new site no longer depends on it.

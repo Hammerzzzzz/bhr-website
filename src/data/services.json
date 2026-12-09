@@ -69,6 +69,28 @@
       "Nicola Emo was recommended by a friend and I can't believe how lucky I feel to have found your Firm. Nicola's help was invaluable and friendly.",
       "We have used Brewer Harding & Rowe many times and would not go anywhere else, at present we are using your conveyancing department at the Barnstaple office.",
       "Have used this firm of solicitors for buying or selling 3 different properties. Always reliable and approachable."
+    ],
+    "faqs": [
+      {
+        "q": "How much will my conveyancing cost?",
+        "a": "We charge fixed fees for residential conveyancing, based on the property's value. Use our instant quote calculator for an itemised estimate in under a minute, or see our full price guide."
+      },
+      {
+        "q": "How long does buying or selling a home take?",
+        "a": "It depends on the chain, the finance involved and any queries over the title or searches. Many of the transactions we handle take between 9 and 14 weeks from receipt of the contract papers, though it can be quicker or much longer. Leasehold transactions usually take longer."
+      },
+      {
+        "q": "Does leasehold cost more?",
+        "a": "Yes. There is an additional charge, typically £200 to £400 plus VAT, for the extra steps involved, and the management company or freeholder will usually charge their own fees too."
+      },
+      {
+        "q": "Can you help with farms and agricultural land?",
+        "a": "Yes. Our specialist agricultural solicitors handle farm and land sales and purchases, as well as business structures, diversification and succession planning. Toby Barnes is a member of the Agricultural Law Association."
+      },
+      {
+        "q": "Do you act on re-mortgages and shared ownership?",
+        "a": "Yes. Re-mortgages with a mainstream lender are typically £750 to £1,000 plus VAT, and we can guide you through the shared ownership schemes available."
+      }
     ]
   },
   {
@@ -131,6 +153,28 @@
       "I thought the whole matter was dealt with sympathetically, promptly, and advice was exceptional. All involved were very friendly, patient and helpful. Thank you for your straightforward advice and clear explanations.",
       "Excellent service all round from Richard Allin and the staff at Barnstaple. I was given plenty of time to consider options and advice on matters I needed help with. Thank you!",
       "Richard Allin is an efficient and competent practitioner. We were impressed by the knowledge and service advice offered to us."
+    ],
+    "faqs": [
+      {
+        "q": "How much does a Will cost?",
+        "a": "We agree a fixed fee with you at the outset, so you know the cost before we start."
+      },
+      {
+        "q": "What is BHR Family Protect?",
+        "a": "If you make a Will together with a Lasting Power of Attorney and/or a Trust, BHR Family Protect reduces the overall cost — and gives you the reassurance that you've protected your family wealth for the next generation."
+      },
+      {
+        "q": "Why not use a DIY or cheap online Will?",
+        "a": "It can be a false economy. Advice from a qualified lawyer can make an enormous difference, avoiding mistakes and helping protect your assets."
+      },
+      {
+        "q": "What happens if I die without a Will?",
+        "a": "You will have died ‘intestate’ and your estate may not pass entirely to your partner or children. This is especially important for unmarried couples and families with stepchildren."
+      },
+      {
+        "q": "Can you store my Will?",
+        "a": "Yes. We can store your Will and other original documents for as long as you wish."
+      }
     ]
   },
   {
@@ -187,6 +231,28 @@
       "Andrew Woo was fab and I couldn't ask for a better solicitor.",
       "Mr Woo was excellent in telling me exactly where I stood with the law and translated 'legal' terminology.",
       "I found dealing with Mr Woo and his team excellent in the tough situation I was in. Thank you all."
+    ],
+    "faqs": [
+      {
+        "q": "Is the first meeting free?",
+        "a": "Yes. We offer a free initial consultation, in the strictest confidence."
+      },
+      {
+        "q": "Do I need to give a reason for divorce?",
+        "a": "No. Under the ‘no blame’ divorce rules you no longer have to give a reason — you simply confirm that the marriage has irretrievably broken down."
+      },
+      {
+        "q": "Does a divorce sort out our finances?",
+        "a": "No. The divorce ends the marriage but not your financial ties. You'll need a Consent Order if you can agree matters, or the court will make an order for you."
+      },
+      {
+        "q": "Should we try to stay amicable?",
+        "a": "Where it's safe to do so, yes. Being able to communicate — especially when children are involved — makes the process far less stressful and less expensive for everyone."
+      },
+      {
+        "q": "I'm experiencing domestic abuse. Can you help?",
+        "a": "Yes. Measures can be taken to help keep you and your children safe. If you are in immediate danger, call 999."
+      }
     ]
   },
   {
@@ -249,6 +315,28 @@
     "testimonials": [
       "Always responded efficiently and showed understanding.",
       "A most pleasurable & helpful experience which made a stressful time much more bearable. Thank you."
+    ],
+    "faqs": [
+      {
+        "q": "Is there a free initial discussion?",
+        "a": "Yes. Contact us for a free initial discussion and case assessment."
+      },
+      {
+        "q": "How will my dispute be funded?",
+        "a": "We discuss costs at an early stage and keep you updated throughout. Depending on your case, options include No Win No Fee and fixed fee agreements where appropriate."
+      },
+      {
+        "q": "Will I have to go to court?",
+        "a": "Not necessarily. Many disputes are resolved through mediation, arbitration or early neutral evaluation. Where court is needed, our team will represent you."
+      },
+      {
+        "q": "Can I contest a Will?",
+        "a": "We advise executors, trustees, beneficiaries and disappointed beneficiaries on disputes over Wills and inheritance."
+      },
+      {
+        "q": "Do you act for landlords and tenants?",
+        "a": "Yes, on both sides — including possession claims under the Renters’ Rights Act 2025."
+      }
     ]
   },
   {
@@ -308,6 +396,28 @@
     "testimonials": [
       "Justin was very helpful and friendly and made, what we thought was going to be complicated, very simple.",
       "Mr Wallace did exactly what he said he would in the time frame he had recommended. So refreshing and an example to others."
+    ],
+    "faqs": [
+      {
+        "q": "What should I do first when someone dies?",
+        "a": "Speak to a solicitor as soon as possible. Our step-by-step guide covers registering the death and what to do next."
+      },
+      {
+        "q": "How much does probate cost?",
+        "a": "Our fixed fee Grant only service starts at £950 plus VAT. Full administration is usually £2,500 to £10,000 plus VAT depending on complexity, and we never charge a percentage of the estate."
+      },
+      {
+        "q": "How long does probate take?",
+        "a": "Simple estates generally take 6 to 9 months. Estates involving Inheritance Tax can take up to 12 months, and longer if a property has to be sold."
+      },
+      {
+        "q": "What if there's no Will?",
+        "a": "The intestacy rules decide who inherits, and the estate may not pass entirely to a surviving partner or children. We can explain how the rules apply."
+      },
+      {
+        "q": "Can I deal with part of it myself?",
+        "a": "Yes. Choose Grant only, Grant only plus (where you pick the elements we handle) or full administration."
+      }
     ]
   },
   {
@@ -373,6 +483,28 @@
     "testimonials": [
       "Dealt with us sympathetically and with professionalism, thank you Tim Watson.",
       "Tim Watson is amazingly helpful and understanding of any situation and lack of knowledge."
+    ],
+    "faqs": [
+      {
+        "q": "Is the first consultation free?",
+        "a": "Yes. We offer a free initial consultation and assessment of your potential claim."
+      },
+      {
+        "q": "Do you work on a No Win No Fee basis?",
+        "a": "In the right circumstances, yes. We can also arrange After the Event insurance to protect you if the claim is unsuccessful."
+      },
+      {
+        "q": "Is there a time limit for making a claim?",
+        "a": "Yes, there are strict time limits, so it's important to get advice as soon as possible. We'll check the deadline that applies to you at your free consultation."
+      },
+      {
+        "q": "What kinds of claims do you handle?",
+        "a": "Including missed fractures, missed cancer diagnoses, birth injuries, claims against GPs, delayed diagnosis, pressure sores and surgical mistakes."
+      },
+      {
+        "q": "Will my claim go to court?",
+        "a": "Not always. In one case Tim Watson secured a substantial settlement without issuing court proceedings."
+      }
     ]
   },
   {
@@ -424,6 +556,28 @@
       "Overall incredibly satisfied with the service received. BHR are reliable, trustworthy and highly professional.",
       "Efficiency, approachable, good team so not reliant on one person.",
       "I was very pleased with the service provided & could find no faults in any field."
+    ],
+    "faqs": [
+      {
+        "q": "How much does settlement agreement advice cost?",
+        "a": "Advice on a settlement agreement is £500 plus VAT."
+      },
+      {
+        "q": "How long do I have to bring a tribunal claim?",
+        "a": "From 1 October 2026 the time limit for most Employment Tribunal claims is six months less one day, but some claims have different rules, so get advice early."
+      },
+      {
+        "q": "Is Legal Aid available?",
+        "a": "It may be for some discrimination claims, through Civil Legal Advice (0345 345 4345). We don't hold a Legal Aid contract."
+      },
+      {
+        "q": "Could my insurance cover my case?",
+        "a": "Possibly. Home insurance policies often include legal expenses cover, and we can help you check."
+      },
+      {
+        "q": "Do you advise employers too?",
+        "a": "Yes — contracts, grievances, disciplinary matters and preparing for the Employment Rights Act 2025 changes."
+      }
     ]
   },
   {
@@ -482,6 +636,28 @@
       "As always Greg Cloke is excellent and a pleasure dealing with.",
       "All matters dealt with in a friendly and efficient manner. Thank you.",
       "A well run and professional and friendly organisation. A pleasure to deal with."
+    ],
+    "faqs": [
+      {
+        "q": "What business legal work do you do?",
+        "a": "Business advice, buying or selling a business, commercial contracts, partnership agreements, company and LLP matters, commercial property and business tenancies."
+      },
+      {
+        "q": "Do you handle commercial property?",
+        "a": "Yes — acquisitions, sales and lettings for owners, occupiers, investors and developers."
+      },
+      {
+        "q": "Can you help with renewable energy projects?",
+        "a": "Yes. Our team has extensive experience of options, leases and associated agreements for wind farm and solar projects."
+      },
+      {
+        "q": "Do you work with farms and rural businesses?",
+        "a": "Yes. See our farming and rural land page, or speak to our commercial team."
+      },
+      {
+        "q": "Is there a free initial discussion?",
+        "a": "Yes. Contact our business team for a free initial discussion."
+      }
     ]
   }
 ]

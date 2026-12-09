@@ -106,5 +106,57 @@
       "value": "Lexcel",
       "label": "Law Society accredited practice"
     }
-  ]
+  ],
+  "reviews": {
+    "source": "ReviewSolicitors",
+    "url": "https://www.reviewsolicitors.co.uk/devon/barnstaple/brewer-harding-rowe-solicitors-llp",
+    "asAt": "December 2026",
+    "widget": "",
+    "scores": [
+      {
+        "value": "99%",
+        "label": "value for money"
+      },
+      {
+        "value": "99%",
+        "label": "would recommend us to friends and family"
+      },
+      {
+        "value": "99%",
+        "label": "satisfied with the outcome of their matter"
+      }
+    ],
+    "quotes": [
+      {
+        "q": "Brewer Harding & Rowe were brilliant. Rob was very easy to talk to & made the whole process straightforward. I would absolutely recommend them",
+        "by": "A client",
+        "date": "2025"
+      },
+      {
+        "q": "Brewer Harding & Rowe are highly knowledgeable and professional. They have been kind enough to act for me numerous times over many years & I hope to continue working with them in the future.",
+        "by": "Julian",
+        "date": "June 2025"
+      },
+      {
+        "q": "Good levels of communication and I always felt like they were 'on our side'.",
+        "by": "A client",
+        "date": "July 2024"
+      },
+      {
+        "q": "Very professional at all times, and dealt with everything swiftly without any problems.",
+        "by": "Client of Richard Allin",
+        "date": "July 2024"
+      },
+      {
+        "q": "Sarah Bourke from Braunton office was a pleasure to deal with.",
+        "by": "Conveyancing client",
+        "date": "January 2023"
+      },
+      {
+        "q": "They were very efficient and extremely pleasant to deal with.",
+        "by": "A client",
+        "date": "July 2024"
+      }
+    ]
+  }
 }

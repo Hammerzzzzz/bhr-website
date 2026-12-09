@@ -1,0 +1,31 @@
+{
+  "_note": "Taken from the firm's published residential conveyancing cost guide (/costs/conveyancing/). Fees exclude VAT. Update here and the calculator updates automatically.",
+  "vat": 0.2,
+  "bands": {
+    "sale": [[249999, 1200], [399999, 1400], [499999, 1600], [649999, 1700], [749999, 1800], [849999, 2000], [999999, 2200], [1500000, 2400]],
+    "purchase": [[249999, 1300], [399999, 1500], [499999, 1600], [649999, 1700], [749999, 1800], [849999, 2000], [999999, 2200], [1500000, 2400]]
+  },
+  "overTopPct": { "sale": 0.0017, "purchase": 0.0018 },
+  "remortgage": [750, 1000],
+  "mortgageOnPurchase": 100,
+  "leasehold": { "sale": [200, 300], "purchase": [200, 400] },
+  "extras": {
+    "newBuild": [200, 500],
+    "sharedOwnership": [400, 400],
+    "giftedDeposit": [100, 100],
+    "helpToBuyIsa": [50, 50]
+  },
+  "charges": {
+    "sameDayTransfer": 40,
+    "sdltReturn": 45,
+    "idCheckPerPerson": 7.08,
+    "bankVerifySale": 18
+  },
+  "disbursements": {
+    "purchaseSearches": [190, 400],
+    "remortgageSearches": [190, 350],
+    "officialCopySale": 14,
+    "officialSearchPurchase": 7,
+    "bankruptcySearchPerPerson": 6
+  }
+}

@@ -115,6 +115,127 @@
     }));
   }
 
+
+  // Hero: For me / For my business tabs
+  const quick = $('[data-quick]');
+  if (quick) {
+    const tabs = $$('[role="tab"]', quick);
+    const pick = (t, focus) => {
+      tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(i + 1) % tabs.length], true); } });
+    });
+  }
+
+  // Quick exit (family pages): leave immediately and replace this page in history
+  const exit = $('[data-exit]');
+  if (exit) {
+    const go = (e) => { if (e) e.preventDefault(); window.open('https://www.google.co.uk', '_blank', 'noopener'); location.replace('https://www.bbc.co.uk/weather'); };
+    $('a', exit).addEventListener('click', go);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('.nav.is-open')) go(); });
+  }
+
+  // Callback day: earliest is today, weekdays only
+  $$('[data-weekday]').forEach((inp) => {
+    const d = new Date(); inp.min = d.toISOString().slice(0, 10);
+    inp.addEventListener('change', () => {
+      const day = new Date(inp.value + 'T12:00:00').getDay();
+      const bad = inp.value && (day === 0 || day === 6);
+      inp.setCustomValidity(bad ? 'Please choose a weekday (Monday to Friday).' : '');
+      inp.setAttribute('aria-invalid', String(bad));
+      const st = $('.form__status', inp.form);
+      if (st) { st.textContent = bad ? 'We call back on weekdays — please choose Monday to Friday.' : ''; st.classList.toggle('is-error', bad); }
+    });
+  });
+
+  // Conveyancing quote calculator
+  const calc = $('[data-calc]');
+  const feeData = $('#fee-data');
+  if (calc && feeData) {
+    const F = JSON.parse(feeData.textContent);
+    const form = $('[data-calc-form]', calc);
+    const out = $('[data-calc-out]', calc);
+    const gbp = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const rng = (a, b) => (Math.abs(a - b) < 0.005 ? gbp(a) : `${gbp(a)} – ${gbp(b)}`);
+    const num = (v) => { const n = parseFloat(String(v || '').replace(/[^0-9.]/g, '')); return isFinite(n) ? n : 0; };
+    const band = (kind, price) => {
+      for (const [max, fee] of F.bands[kind]) if (price <= max) return fee;
+      return Math.round(price * F.overTopPct[kind] * 100) / 100;
+    };
+    let summary = '';
+    const update = () => {
+      const fd = new FormData(form);
+      const type = fd.get('type');
+      $$('[data-show]', form).forEach((el) => { el.hidden = !el.dataset.show.split(' ').includes(type); });
+      const people = num(fd.get('people')) || 1;
+      const L = []; // [label, min, max, vatable, kind]
+      const fee = (l, a, b = a) => L.push([l, a, b, true, 'fee']);
+      const chg = (l, a, b = a) => L.push([l, a, b, true, 'charge']);
+      const dis = (l, a, b = a, vat = false) => L.push([l, a, b, vat, 'dis']);
+      let missing = false, big = false;
+      if (type === 'purchase' || type === 'both') {
+        const p = num(fd.get('purchasePrice')); if (!p) missing = true; if (p > 1500000) big = true;
+        if (p) fee('Legal fee — purchase', band('purchase', p));
+        if (fd.get('purchaseTenure') === 'leasehold') fee('Leasehold supplement — purchase', ...F.leasehold.purchase);
+        if (fd.get('newBuild')) fee('New build supplement', ...F.extras.newBuild);
+        if (fd.get('shared')) fee('Shared ownership supplement', ...F.extras.sharedOwnership);
+        if (fd.get('gifted')) fee('Gifted deposit', ...F.extras.giftedDeposit);
+        chg('Same-day bank transfer on completion', F.charges.sameDayTransfer);
+        chg('Stamp Duty Land Tax return', F.charges.sdltReturn);
+        dis('Property searches (approx., inc. VAT)', ...F.disbursements.purchaseSearches);
+        dis('Land Registry official search', F.disbursements.officialSearchPurchase, F.disbursements.officialSearchPurchase, true);
+        dis(`Bankruptcy searches (${people})`, F.disbursements.bankruptcySearchPerPerson * people, F.disbursements.bankruptcySearchPerPerson * people, true);
+      }
+      if (type === 'sale' || type === 'both') {
+        const p = num(fd.get('salePrice')); if (!p) missing = true; if (p > 1500000) big = true;
+        if (p) fee('Legal fee — sale', band('sale', p));
+        if (fd.get('saleTenure') === 'leasehold') fee('Leasehold supplement — sale', ...F.leasehold.sale);
+        if (fd.get('redeem')) chg('Same-day transfer to pay off your mortgage', F.charges.sameDayTransfer);
+        chg('Verifying the buyer’s solicitor and bank details', F.charges.bankVerifySale);
+        dis('Land Registry official copies', F.disbursements.officialCopySale, F.disbursements.officialCopySale, true);
+      }
+      if (type === 'remortgage') {
+        const p = num(fd.get('remortgagePrice')); if (!p) missing = true;
+        fee('Legal fee — re-mortgage', ...F.remortgage);
+        chg('Same-day transfer to your current lender', F.charges.sameDayTransfer);
+        dis('Property searches (approx., inc. VAT)', ...F.disbursements.remortgageSearches);
+        dis('Land Registry official copies and search', F.disbursements.officialCopySale + F.disbursements.officialSearchPurchase, F.disbursements.officialCopySale + F.disbursements.officialSearchPurchase, true);
+        dis(`Bankruptcy searches (${people})`, F.disbursements.bankruptcySearchPerPerson * people, F.disbursements.bankruptcySearchPerPerson * people, true);
+      }
+      chg(`Electronic ID checks (${people})`, F.charges.idCheckPerPerson * people);
+      const totalEl = $('[data-total]', out), lines = $('[data-lines]', out), notes = $('[data-notes]', out);
+      if (missing) { totalEl.textContent = 'Enter a price'; lines.innerHTML = ''; notes.textContent = ''; summary = ''; return; }
+      const sum = (k, i) => L.filter((x) => x[4] === k).reduce((t, x) => t + x[i], 0);
+      const vatMin = L.filter((x) => x[3]).reduce((t, x) => t + x[1], 0) * F.vat;
+      const vatMax = L.filter((x) => x[3]).reduce((t, x) => t + x[2], 0) * F.vat;
+      const tMin = L.reduce((t, x) => t + x[1], 0) + vatMin, tMax = L.reduce((t, x) => t + x[2], 0) + vatMax;
+      totalEl.textContent = rng(tMin, tMax);
+      const row = (l, a, b, cls = '') => `<div class="${cls}"><dt>${l}</dt><dd>${rng(a, b)}</dd></div>`;
+      lines.innerHTML =
+        `<p class="calc__group">Our fees</p>` + L.filter((x) => x[4] === 'fee').map((x) => row(x[0], x[1], x[2])).join('') +
+        `<p class="calc__group">Transaction charges</p>` + L.filter((x) => x[4] === 'charge').map((x) => row(x[0], x[1], x[2])).join('') +
+        `<p class="calc__group">Third-party costs</p>` + L.filter((x) => x[4] === 'dis').map((x) => row(x[0], x[1], x[2])).join('') +
+        row('VAT at 20% (on our fees, charges and Land Registry items)', vatMin, vatMax, 'is-sub');
+      notes.textContent = big ? 'For prices over £1.5m our fee is a percentage of the price — please call us to confirm.' : (type === 'remortgage' ? 'Re-mortgage fees depend on the amount borrowed and your lender’s requirements.' : '');
+      summary = `Instant quote: ${$('input[name="type"]:checked', form).nextElementSibling.textContent}` +
+        ((type === 'purchase' || type === 'both') ? `, purchase £${num(fd.get('purchasePrice')).toLocaleString('en-GB')} (${fd.get('purchaseTenure')})` : '') +
+        ((type === 'sale' || type === 'both') ? `, sale £${num(fd.get('salePrice')).toLocaleString('en-GB')} (${fd.get('saleTenure')})` : '') +
+        (type === 'remortgage' ? `, value £${num(fd.get('remortgagePrice')).toLocaleString('en-GB')}` : '') +
+        `, ${people} ${people > 1 ? 'people' : 'person'}. Estimate ${rng(tMin, tMax)} inc. VAT.`;
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    $$('.money input', form).forEach((i) => i.addEventListener('blur', () => { const n = num(i.value); if (n) i.value = n.toLocaleString('en-GB'); }));
+    $('[data-calc-send]', out).addEventListener('click', () => {
+      const msg = $('#callback textarea[name="message"]');
+      if (msg && summary) msg.value = summary;
+    });
+    update();
+  }
+
   // Callback form: posts to a form service when configured, otherwise opens an email.
   $$('[data-callback]').forEach((form) => {
     const status = $('.form__status', form);
@@ -127,7 +248,9 @@
         f.setAttribute('aria-invalid', String(!ok));
         if (!ok && !bad) bad = f;
       });
-      if (bad) { status.textContent = 'Please complete the highlighted fields.'; status.classList.add('is-error'); bad.focus(); return; }
+      const dayEl = $('[data-weekday]', form);
+      if (!bad && dayEl && dayEl.getAttribute('aria-invalid') === 'true') bad = dayEl;
+      if (bad) { status.textContent = bad === dayEl ? 'We call back on weekdays — please choose Monday to Friday.' : 'Please complete the highlighted fields.'; status.classList.add('is-error'); bad.focus(); return; }
       const data = Object.fromEntries(new FormData(form));
       if (data.company) return; // honeypot
       delete data.company;
@@ -139,11 +262,13 @@
           const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, page: location.href, _subject: `Callback request: ${data.area}` }) });
           if (!res.ok) throw new Error(res.status);
         } else {
-          const body = `Callback request from the website\n\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email || '-'}\nArea: ${data.area}\nOffice: ${data.office}\nBest time: ${data.time}\n\n${data.message || ''}\n\nPage: ${location.href}`;
+          const when = `${data.day ? new Date(data.day + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : 'Any weekday'}, ${data.slot}`;
+          const body = `Callback request from the website\n\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email || '-'}\nArea: ${data.area}\nOffice: ${data.office}\nPreferred: ${when}\n\n${data.message || ''}\n\nPage: ${location.href}`;
           location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Callback request: ' + data.area)}&body=${encodeURIComponent(body)}`;
         }
         form.classList.add('is-sent');
-        status.textContent = `Thank you, ${data.name.split(' ')[0]} — a member of our ${data.area} team will call you back${data.time && data.time !== 'Any time' ? ' in the ' + data.time.toLowerCase() : ''}. If it’s urgent, please ring your nearest office.`;
+        const whenTxt = data.day ? ` on ${new Date(data.day + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}` : '';
+        status.textContent = `Thank you, ${data.name.split(' ')[0]} — a member of our ${data.area} team will call you back${whenTxt}${data.slot && data.slot !== 'Any time' ? ' between ' + data.slot.replace(' – ', ' and ') : ''}. If it’s urgent, please ring your nearest office.`;
       } catch {
         status.textContent = 'Sorry, something went wrong sending your request. Please call us on 01271 342271.';
         status.classList.add('is-error');

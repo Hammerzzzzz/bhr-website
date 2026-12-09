@@ -17,6 +17,7 @@ const site = await json('src/data/site.json');
 const services = await json('src/data/services.json');
 const team = await json('src/data/team.json');
 const testimonials = await json('src/data/testimonials.json');
+const fees = await json('src/data/fees.json');
 const BASE = (process.env.SITE_URL || site.url).replace(/\/$/, '');
 const BUILD_ID = Date.now().toString(36);
 const NOINDEX = process.env.NOINDEX === 'true'; // preview deploys: keep out of search engines
@@ -136,9 +137,10 @@ const callbackForm = (selected = '', { heading = 'Talk to us about your requirem
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
       <label><span>Email <span class="opt">(optional)</span></span><input name="email" type="email" autocomplete="email"></label>
-      <label>I need help with<select name="area">${services.map((s) => `<option value="${esc(s.title)}"${s.slug === selected ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}<option value="Something else">Something else</option></select></label>
       <label>Preferred office<select name="office">${site.offices.map((o) => `<option>${esc(o.name)}</option>`).join('')}<option>No preference</option></select></label>
-      <label>Best time to call<select name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>
+      <label class="span-2">I need help with<select name="area">${services.map((s) => `<option value="${esc(s.title)}"${s.slug === selected ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}<option value="Farming & rural land"${selected === 'agriculture' ? ' selected' : ''}>Farming &amp; rural land</option><option value="Something else">Something else</option></select></label>
+      <label><span>Preferred day <span class="opt">(Mon–Fri)</span></span><input name="day" type="date" data-weekday></label>
+      <label>Preferred time<select name="slot"><option>Any time</option><option>9am – 11am</option><option>11am – 1pm</option><option>1pm – 3pm</option><option>3pm – 5pm</option></select></label>
       <label class="span-2"><span>Brief details of your enquiry <span class="opt">(optional)</span></span><textarea name="message" rows="3"></textarea></label>
       <label class="hp" aria-hidden="true">Leave blank<input name="company" tabindex="-1" autocomplete="off"></label>
       <label class="check span-2"><input type="checkbox" name="consent" required><span>I agree to Brewer Harding &amp; Rowe contacting me about my enquiry, as set out in the <a href="/privacy/">Privacy notice</a>.</span></label>
@@ -165,6 +167,38 @@ const pageHero = ({ eyebrowText, title, lede, crumbsItems = [], aside = '', cls 
   </div>
 </header>`;
 
+const R = site.reviews;
+const reviewsBand = ({ dark = false, compact = false } = {}) => `
+<section class="reviews${dark ? ' reviews--dark' : ''}${compact ? ' reviews--compact' : ''}" aria-labelledby="reviews-title-${compact ? 'c' : 'f'}">
+  <div class="reviews__head">
+    <div>${eyebrow('Independent client reviews', dark)}<h2 id="reviews-title-${compact ? 'c' : 'f'}">Rated by our clients on ${esc(R.source)}</h2></div>
+    <a class="link-arrow" href="${R.url}" target="_blank" rel="noopener">Read all reviews on ${esc(R.source)} ${icon('arrow')}</a>
+  </div>
+  <div class="reviews__scores">${R.scores.map((x) => `<div class="score"><span class="score__value">${esc(x.value)}</span><span class="score__label">${esc(x.label)}</span></div>`).join('')}</div>
+  ${R.widget ? `<div class="reviews__widget">${R.widget}</div>` : `<div class="reviews__quotes">${R.quotes.slice(0, compact ? 3 : 6).map((x) => `<figure class="rquote"><span class="stars" aria-label="Five star review">★★★★★</span><blockquote>${esc(x.q)}</blockquote><figcaption>${esc(x.by)} · ${esc(x.date)}</figcaption></figure>`).join('')}</div>`}
+  <p class="reviews__note">Scores from ${esc(R.source)}, as at ${esc(R.asAt)}.</p>
+</section>`;
+
+const faqLinks = (t) => esc(t)
+  .replace('instant quote calculator', '<a href="/conveyancing-quote/">instant quote calculator</a>')
+  .replace('full price guide', '<a href="/costs/conveyancing/">full price guide</a>')
+  .replace('step-by-step guide', '<a href="/someone-has-died/">step-by-step guide</a>')
+  .replace('farming and rural land page', '<a href="/agriculture/">farming and rural land page</a>');
+const faqBlock = (items) => `<section class="faq reveal" aria-labelledby="faq-title"><h2 id="faq-title">Common questions</h2>${items.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}${icon('chev')}</summary><p>${faqLinks(f.a)}</p></details>`).join('')}</section>`;
+const faqLd = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+
+const quickExit = () => `<div class="exit" data-exit><a class="exit__btn" href="https://www.bbc.co.uk/weather" rel="noreferrer">${icon('close')} Leave this site quickly</a><p class="exit__tip">Or press <kbd>Esc</kbd>. To hide your visit, use private browsing or clear your history.</p></div>`;
+
+// For you / For your business
+const forYou = ['conveyancing-property', 'wills-trusts', 'divorce-family', 'probate-estate-administration', 'dispute-resolution', 'medical-negligence', 'employment-law'];
+const bizLinks = [
+  ['/services/business-law/', 'Business law', 'Buying and selling businesses, contracts and structures'],
+  ['/services/business-law/#commercial-conveyancing', 'Commercial property', 'Buying, selling and letting business premises'],
+  ['/services/employment-law/', 'Employment law for employers', 'Contracts, grievances and the 2025 reforms'],
+  ['/agriculture/', 'Farming & rural land', 'Farms, estates, renewables and succession'],
+  ['/services/dispute-resolution/', 'Business disputes', 'Contract and property disputes, resolved practically'],
+];
+
 // ---------- layout ----------
 const nav = () => `
 <a class="skip" href="#main">Skip to content</a>
@@ -181,7 +215,12 @@ const nav = () => `
     <nav id="site-nav" class="nav" aria-label="Main">
       <ul class="nav__list">
         <li class="has-menu"><a href="/services/" aria-haspopup="true">Services ${icon('chev')}</a>
-          <div class="mega"><div class="mega__grid">${services.map((s) => `<a href="${s.url}"><strong>${esc(s.title)}</strong><span>${esc(s.strap)}</span></a>`).join('')}</div></div>
+          <div class="mega mega--split"><div class="mega__cols">
+            <div><p class="mega__label">For you</p>${forYou.map((k) => `<a href="${svc[k].url}"><strong>${esc(svc[k].title)}</strong><span>${esc(svc[k].strap)}</span></a>`).join('')}</div>
+            <div><p class="mega__label">For your business</p>${bizLinks.map(([u, t, d]) => `<a href="${u}"><strong>${esc(t)}</strong><span>${esc(d)}</span></a>`).join('')}
+              <div class="mega__tools"><a href="/conveyancing-quote/"><strong>Instant conveyancing quote</strong><span>An itemised estimate in under a minute</span></a><a href="/someone-has-died/"><strong>When someone has died</strong><span>First steps, in order</span></a></div>
+            </div>
+          </div></div>
         </li>
         <li><a href="/people/">People</a></li>
         <li><a href="/offices/">Offices</a></li>
@@ -216,12 +255,12 @@ const footer = () => `
         <p><a href="mailto:${site.email}">${icon('mail')} ${esc(site.email)}</a></p>
         <p class="social"><a href="${site.social.facebook}" target="_blank" rel="noopener">Facebook</a> · <a href="${site.social.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
-      <div><h3>Services</h3><ul>${services.map((s) => `<li><a href="${s.url}">${esc(s.title)}</a></li>`).join('')}</ul></div>
+      <div><h3>Services</h3><ul>${services.map((s) => `<li><a href="${s.url}">${esc(s.title)}</a></li>`).join('')}<li><a href="/agriculture/">Farming &amp; rural land</a></li></ul></div>
       <div><h3>Firm</h3><ul>
         <li><a href="/about/">About us</a></li><li><a href="/people/">Our people</a></li><li><a href="/offices/">Offices</a></li><li><a href="/news/">Insights</a></li><li><a href="/testimonials/">Testimonials</a></li><li><a href="/community/">Community</a></li><li><a href="/careers/">Careers</a></li></ul></div>
       <div><h3>Information</h3><ul>
         <li><a href="/accreditation/">Accreditation</a></li><li><a href="/policies/">Regulation &amp; complaints</a></li><li><a href="/privacy/">Privacy notice</a></li><li><a href="/terms/">Website terms</a></li>
-        <li><a href="/costs/conveyancing/">Conveyancing costs</a></li><li><a href="/costs/probate/">Probate costs</a></li><li><a href="/costs/employment/">Employment costs</a></li></ul></div>
+        <li><a href="/conveyancing-quote/">Instant conveyancing quote</a></li><li><a href="/someone-has-died/">When someone has died</a></li><li><a href="/costs/conveyancing/">Conveyancing costs</a></li><li><a href="/costs/probate/">Probate costs</a></li><li><a href="/costs/employment/">Employment costs</a></li></ul></div>
     </div>
     <div class="footer__legal">
       <p>Brewer Harding &amp; Rowe is the trading name of ${esc(site.legalName)}, a Limited Liability Partnership registered in England &amp; Wales (No. ${site.registration.llp}). Registered office: ${esc(site.registration.registeredOffice)}. Authorised and regulated by the Solicitors Regulation Authority (SRA No. ${site.registration.sra}). VAT reg. ${site.registration.vat}. The term “Partner” denotes a member of the LLP.</p>
@@ -307,10 +346,24 @@ const emit = (path, html) => out.push({ path, html });
         <p class="lede">Our 72 people across three North Devon offices give straightforward advice to local families, farms and businesses, with fixed fees agreed at the outset wherever possible.</p>
         <div class="actions">${btn('#callback', `Request a callback ${icon('arrow')}`)}${btn(tel(site.mainPhone), `${icon('phone')} Call ${site.mainPhone}`, 'ghost')}</div>
       </div>
-      <nav class="quick rise" aria-labelledby="quick-title">
-        <p class="quick__title" id="quick-title">I need help with…</p>
-        <ul>${[["conveyancing-property", "Buying or selling a property"], ["wills-trusts", "Making a Will or Lasting Power of Attorney"], ["divorce-family", "Separation or divorce"], ["probate-estate-administration", "Dealing with an estate after a death"], ["dispute-resolution", "Resolving a dispute"], ["medical-negligence", "A medical negligence claim"], ["employment-law", "A problem at work"], ["business-law", "Advice for my business"]].map(([k, label]) => `<li><a href="${svc[k].url}">${esc(label)}${icon('arrow')}</a></li>`).join('')}</ul>
-      </nav>
+      <div class="quick rise" data-quick>
+        <div class="quick__tabs" role="tablist" aria-label="Who needs help?">
+          <button role="tab" id="qt-you" aria-controls="qp-you" aria-selected="true" type="button">For me</button>
+          <button role="tab" id="qt-biz" aria-controls="qp-biz" aria-selected="false" tabindex="-1" type="button">For my business</button>
+        </div>
+        <ul role="tabpanel" id="qp-you" aria-labelledby="qt-you">${[
+          ['/conveyancing-quote/', 'Buying or selling a property'], ['/services/wills-trusts/', 'Making a Will or Lasting Power of Attorney'],
+          ['/services/divorce-family/', 'Separation or divorce'], ['/someone-has-died/', 'Someone has died'],
+          ['/services/dispute-resolution/', 'Resolving a dispute'], ['/services/medical-negligence/', 'A medical negligence claim'],
+          ['/services/employment-law/', 'A problem at work'], ['/costs/conveyancing/', 'Checking our prices'],
+        ].map(([u, l]) => `<li><a href="${u}">${esc(l)}${icon('arrow')}</a></li>`).join('')}</ul>
+        <ul role="tabpanel" id="qp-biz" aria-labelledby="qt-biz" hidden>${[
+          ['/services/business-law/', 'Buying or selling a business'], ['/services/business-law/#commercial-conveyancing', 'Commercial property'],
+          ['/services/employment-law/', 'Employment advice for employers'], ['/agriculture/', 'Farms, estates & rural land'],
+          ['/services/business-law/#company-and-business-law', 'Contracts & partnership agreements'], ['/agriculture/#succession-planning-and-inheritance-tax', 'Succession planning'],
+          ['/agriculture/#renewable-energy', 'Renewable energy & land deals'], ['/services/dispute-resolution/', 'A business dispute'],
+        ].map(([u, l]) => `<li><a href="${u}">${esc(l)}${icon('arrow')}</a></li>`).join('')}</ul>
+      </div>
     </div>
     <ul class="proof">
       <li><a class="proof__item" href="/about/"><svg class="proof__glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M0,40 L0,0 A40,40 0 0 1 40,40 Z" fill="#86C3B9"/><circle cx="30" cy="10" r="10" fill="#29ABE2"/></svg><span class="proof__big">Since the 1700s</span><span class="proof__text">Founded in Combe Martin and trusted by local families for generations.</span><span class="proof__link">Our history ${icon('arrow')}</span></a></li>
@@ -382,14 +435,7 @@ const emit = (path, html) => out.push({ path, html });
   <div class="people-grid people-grid--dark">${partners.map(personCard).join('')}</div>
 </div></section>
 
-<section class="section wrap">
-  <div class="section__head reveal"><div>${eyebrow('What clients say')}<h2>Trusted by local families for generations.</h2></div>${btn('/testimonials/', `Read more testimonials ${icon('arrow')}`, 'text')}</div>
-  <div class="quotes">${[
-    [testimonials[11], 'Long-standing client'],
-    ['Dealt with us sympathetically and with professionalism, thank you Tim Watson.', 'Medical negligence client'],
-    [testimonials[12], 'Probate client'],
-  ].map(([q, b]) => quoteCard(q, b)).join('')}</div>
-</section>
+<div class="wrap section">${reviewsBand()}</div>
 
 <section class="band band--tint"><div class="wrap section">
   <div class="section__head reveal"><div>${eyebrow('Insights')}<h2>Latest from our lawyers</h2></div>${btn('/news/', `All articles ${icon('arrow')}`, 'text')}</div>
@@ -411,9 +457,16 @@ emit('/services/', layout({
   description: 'Personal, business and agricultural legal services from North Devon solicitors Brewer Harding & Rowe.',
   path: '/services/',
   body: `${pageHero({ eyebrowText: 'Services', title: 'How we can help', lede: 'Experience and expertise across personal, business and agricultural law — so the right person deals with your case.', crumbsItems: [{ t: 'Services' }] })}
-  <section class="section wrap"><div class="service-grid">${services.map((s) => `
+  <section class="section wrap">
+  <div class="section__head reveal"><div>${eyebrow('For you')}<h2>Personal legal services</h2></div></div>
+  <div class="service-grid">${forYou.map((k) => svc[k]).map((s) => `
     <a class="service-card reveal" href="${s.url}">${pattern(s, 'service-card__img')}
-      <span class="service-card__body"><span class="eyebrow">${esc(s.group)}</span><strong>${esc(s.title)}</strong><span>${esc(s.strap)}</span><span class="link-arrow">Learn more ${icon('arrow')}</span></span></a>`).join('')}</div></section>
+      <span class="service-card__body"><span class="eyebrow">${esc(s.group)}</span><strong>${esc(s.title)}</strong><span>${esc(s.strap)}</span><span class="link-arrow">Learn more ${icon('arrow')}</span></span></a>`).join('')}</div>
+  <div class="section__head reveal" style="margin-top:80px"><div>${eyebrow('For your business')}<h2>Business &amp; rural services</h2></div></div>
+  <div class="service-grid">${[svc['business-law'], svc['employment-law'], svc['dispute-resolution']].map((s) => `
+    <a class="service-card reveal" href="${s.url}">${pattern(s, 'service-card__img')}<span class="service-card__body"><span class="eyebrow">For business</span><strong>${esc(s.title)}</strong><span>${esc(s.strap)}</span><span class="link-arrow">Learn more ${icon('arrow')}</span></span></a>`).join('')}
+    <a class="service-card reveal" href="/agriculture/"><span class="pattern service-card__img"><img src="/patterns/agriculture.svg" alt="" loading="lazy"></span><span class="service-card__body"><span class="eyebrow">For business</span><strong>Farming &amp; rural land</strong><span>Farm and land sales, renewables, diversification and succession</span><span class="link-arrow">Learn more ${icon('arrow')}</span></span></a>
+  </div></section>
   <div class="wrap section section--tight">${callbackForm()}</div>`,
 }));
 
@@ -424,15 +477,16 @@ for (const s of services) {
   const body = `
 ${pageHero({
   eyebrowText: s.group, title: esc(s.title), lede: s.strap, crumbsItems: [{ t: 'Services', u: '/services/' }, { t: s.title }], cls: 'page-hero--service',
-  aside: `<div class="svc-card rise"><div class="svc-card__art">${patternSVG(s.slug, { animate: true, id: 'hero' })}</div><div class="svc-card__body"><span class="eyebrow eyebrow--dark">${esc(s.offer)}</span><p>${esc(s.highlight)}</p>${btn('#callback', `${esc(s.cta)} ${icon('arrow')}`)}</div></div>`,
+  aside: `<div class="svc-card rise"><div class="svc-card__art">${patternSVG(s.slug, { animate: true, id: 'hero' })}</div><div class="svc-card__body"><span class="eyebrow eyebrow--dark">${esc(s.offer)}</span><p>${esc(s.highlight)}</p>${btn(s.slug === 'conveyancing-property' ? '/conveyancing-quote/' : '#callback', `${esc(s.cta)} ${icon('arrow')}`)}</div></div>`,
 })}
 <div class="wrap section with-aside">
   <article class="prose-wrap">
     <p class="intro reveal">${esc(s.lede)}</p>
     <div class="help reveal"><h2>We can help with</h2><ul class="checklist">${s.list.map((t) => `<li>${icon('check')}${esc(t)}</li>`).join('')}</ul></div>
-    <div class="prose">${s.sections.map((x) => `<section class="reveal"><h2>${esc(x.h)}</h2>${x.p.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>
+    <div class="prose">${s.sections.map((x) => `<section class="reveal" id="${slugify(x.h)}"><h2>${esc(x.h)}</h2>${x.p.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>
     ${s.results ? `<div class="results reveal"><h2>Recent case wins</h2><ul>${s.results.map((r) => `<li>${icon('shield')}<span>${esc(r)}</span></li>`).join('')}</ul></div>` : ''}
-    ${costs || s.download ? `<div class="resources reveal">${costs ? `<a class="resource" href="${costs}">${icon('doc')}<span><strong>Costs &amp; services information</strong><span>Our prices, what’s included and typical timescales</span></span>${icon('arrow')}</a>` : ''}${s.download ? `<a class="resource" href="/${s.download.file}" target="_blank" rel="noopener">${icon('doc')}<span><strong>${esc(s.download.label)}</strong><span>PDF guide</span></span>${icon('arrow')}</a>` : ''}</div>` : ''}
+    ${s.faqs ? faqBlock(s.faqs) : ''}
+    ${costs || s.download || s.slug === 'probate-estate-administration' ? `<div class="resources reveal">${s.slug === 'conveyancing-property' ? `<a class="resource resource--accent" href="/conveyancing-quote/">${icon('doc')}<span><strong>Get an instant conveyancing quote</strong><span>An itemised estimate in under a minute</span></span>${icon('arrow')}</a>` : ''}${s.slug === 'probate-estate-administration' ? `<a class="resource resource--accent" href="/someone-has-died/">${icon('doc')}<span><strong>When someone has died: first steps</strong><span>What to do, in order</span></span>${icon('arrow')}</a>` : ''}${costs ? `<a class="resource" href="${costs}">${icon('doc')}<span><strong>Costs &amp; services information</strong><span>Our prices, what’s included and typical timescales</span></span>${icon('arrow')}</a>` : ''}${s.download ? `<a class="resource" href="/${s.download.file}" target="_blank" rel="noopener">${icon('doc')}<span><strong>${esc(s.download.label)}</strong><span>PDF guide</span></span>${icon('arrow')}</a>` : ''}</div>` : ''}
   </article>
   <aside class="aside">
     <div class="aside__card">
@@ -443,6 +497,7 @@ ${pageHero({
       ${btn(tel(s.partners[0] ? s.partners[0].tel : site.mainPhone), `${icon('phone')} ${esc(s.partners[0] ? s.partners[0].tel : site.mainPhone)}`, 'ghost-dark', ' data-block')}
       <p class="aside__small">Or call your nearest office: ${site.offices.map((o) => `<a href="${tel(o.phone)}">${esc(o.name)}</a>`).join(' · ')}</p>
     </div>
+    <a class="aside__rating" href="${R.url}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><strong>${esc(R.scores[1].value)}</strong> of clients would recommend us<span>on ${esc(R.source)} ${icon('arrow')}</span></a>
   </aside>
 </div>
 
@@ -454,13 +509,14 @@ ${pageHero({
 ${s.testimonials.length ? `<section class="section wrap"><div class="section__head reveal"><div>${eyebrow('Our clients say')}<h2>In their words</h2></div></div><div class="quotes">${s.testimonials.map((q) => quoteCard(q, `${s.title} client`)).join('')}</div></section>` : ''}
 
 <div class="wrap section section--tight">${callbackForm(s.slug, { heading: `Talk to our ${s.short.toLowerCase()} team.` })}</div>
+${s.slug === 'divorce-family' ? quickExit() : ''}
 
 <section class="section wrap"><h2 class="reveal">Related services</h2><div class="service-grid service-grid--3">${related.map((r) => `<a class="service-card reveal" href="${r.url}">${pattern(r, 'service-card__img')}<span class="service-card__body"><span class="eyebrow">${esc(r.group)}</span><strong>${esc(r.title)}</strong><span class="link-arrow">Learn more ${icon('arrow')}</span></span></a>`).join('')}</div></section>`;
   emit(s.url, layout({
     title: `${s.title} Solicitors in North Devon | Brewer Harding & Rowe`,
     description: `${s.strap}. ${s.highlight}`,
     path: s.url, body,
-    ld: [{ '@context': 'https://schema.org', '@type': 'Service', name: s.title, provider: { '@type': 'LegalService', name: site.legalName }, areaServed: 'North Devon', description: s.lede }],
+    ld: [{ '@context': 'https://schema.org', '@type': 'Service', name: s.title, provider: { '@type': 'LegalService', name: site.legalName }, areaServed: 'North Devon', description: s.lede }, ...(s.faqs ? [faqLd(s.faqs)] : [])],
   }));
 }
 
@@ -563,11 +619,51 @@ for (const n of news) {
   </div></aside>
 </div>
 <section class="band band--tint"><div class="wrap section"><h2 class="reveal">More insights</h2><div class="news-grid">${more.map(newsCard).join('')}</div></div></section>
-<div class="wrap section section--tight">${callbackForm(relSvc ? relSvc.slug : '')}</div>`;
+<div class="wrap section section--tight">${callbackForm(relSvc ? relSvc.slug : '')}</div>
+${n.service === 'Divorce & Family' ? quickExit() : ''}`;
   emit(n.url, layout({
     title: `${n.title} | Brewer Harding & Rowe`, description: n.summary, path: n.url, body,
     ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: n.title, datePublished: n.date, author: n.author ? { '@type': 'Person', name: n.author.name } : undefined, publisher: { '@type': 'Organization', name: site.legalName } }],
   }));
+}
+
+// QUOTE CALCULATOR
+{
+  const cs = svc['conveyancing-property'];
+  const radio = (name, opts) => opts.map(([v, l], i) => `<label class="seg__opt"><input type="radio" name="${name}" value="${v}"${i === 0 ? ' checked' : ''}><span>${l}</span></label>`).join('');
+  const body = `${pageHero({ eyebrowText: 'Instant quote', title: 'Conveyancing quote calculator', lede: 'An itemised estimate of our fees and the main third-party costs, in under a minute. No email address needed.', crumbsItems: [{ t: 'Services', u: '/services/' }, { t: 'Conveyancing & Property', u: cs.url }, { t: 'Quote' }] })}
+<div class="wrap section">
+  <div class="calc" data-calc>
+    <form class="calc__form" data-calc-form novalidate>
+      <fieldset class="seg"><legend>What are you doing?</legend>${radio('type', [['purchase', 'Buying'], ['sale', 'Selling'], ['both', 'Buying &amp; selling'], ['remortgage', 'Re-mortgaging']])}</fieldset>
+      <div class="calc__row" data-show="purchase both"><label>Purchase price<span class="money"><span>£</span><input name="purchasePrice" inputmode="numeric" autocomplete="off" placeholder="e.g. 325,000"></span></label>
+        <fieldset class="seg seg--sm"><legend>Tenure</legend>${radio('purchaseTenure', [['freehold', 'Freehold'], ['leasehold', 'Leasehold']])}</fieldset></div>
+      <div class="calc__row" data-show="sale both"><label>Sale price<span class="money"><span>£</span><input name="salePrice" inputmode="numeric" autocomplete="off" placeholder="e.g. 280,000"></span></label>
+        <fieldset class="seg seg--sm"><legend>Tenure</legend>${radio('saleTenure', [['freehold', 'Freehold'], ['leasehold', 'Leasehold']])}</fieldset></div>
+      <div class="calc__row" data-show="remortgage"><label>Property value<span class="money"><span>£</span><input name="remortgagePrice" inputmode="numeric" autocomplete="off" placeholder="e.g. 300,000"></span></label></div>
+      <div class="calc__row"><fieldset class="seg seg--sm"><legend>How many people are named?</legend>${radio('people', [['1', 'One'], ['2', 'Two'], ['3', 'Three or more']])}</fieldset></div>
+      <fieldset class="checks" data-show="purchase both"><legend>About the purchase</legend>
+        <label class="check"><input type="checkbox" name="newBuild"><span>It’s a new build</span></label>
+        <label class="check"><input type="checkbox" name="shared"><span>It’s shared ownership</span></label>
+        <label class="check"><input type="checkbox" name="gifted"><span>Part of the deposit is a gift</span></label>
+      </fieldset>
+      <fieldset class="checks" data-show="sale both"><legend>About the sale</legend>
+        <label class="check"><input type="checkbox" name="redeem" checked><span>There’s a mortgage to pay off</span></label>
+      </fieldset>
+    </form>
+    <aside class="calc__result" aria-live="polite" data-calc-out>
+      <p class="eyebrow eyebrow--dark">Your estimate</p>
+      <div class="calc__total"><span data-total>Enter a price</span><small data-total-note>including VAT</small></div>
+      <dl class="calc__lines" data-lines></dl>
+      <p class="calc__small" data-notes></p>
+      <a class="btn btn--primary btn--block" href="#callback" data-calc-send>Send me this as a written quote ${icon('arrow')}</a>
+      <p class="calc__small">This is an estimate based on our <a href="/costs/conveyancing/">published prices</a>, not a binding quote. It excludes Stamp Duty Land Tax (<a href="https://www.tax.service.gov.uk/calculate-stamp-duty-land-tax/" target="_blank" rel="noopener">HMRC calculator</a>), Land Registry fees and any freeholder or management company charges. For properties over £1.5m, commercial, agricultural, buy to let or auction purchases, please call us.</p>
+    </aside>
+  </div>
+</div>
+<script type="application/json" id="fee-data">${JSON.stringify(fees)}</script>
+<div class="wrap section section--tight">${callbackForm('conveyancing-property', { heading: 'Get your written quote.' })}</div>`;
+  emit('/conveyancing-quote/', layout({ title: 'Instant conveyancing quote | Brewer Harding & Rowe Solicitors, North Devon', description: 'Get an instant, itemised conveyancing estimate for buying, selling or re-mortgaging, based on our published fixed fees.', path: '/conveyancing-quote/', body }));
 }
 
 // TESTIMONIALS
@@ -576,7 +672,8 @@ emit('/testimonials/', layout({
   description: 'What our clients say about Brewer Harding & Rowe solicitors in North Devon.',
   path: '/testimonials/',
   body: `${pageHero({ eyebrowText: 'Testimonials', title: 'What our clients say', lede: 'Feedback from clients across every area of the firm — in their own words.', crumbsItems: [{ t: 'About', u: '/about/' }, { t: 'Testimonials' }] })}
-  <section class="section wrap"><div class="masonry">${testimonials.map((q) => quoteCard(q)).join('')}</div></section>
+  <div class="wrap section">${reviewsBand()}</div>
+  <section class="section wrap" style="padding-top:0"><h2 class="reveal" style="margin-bottom:32px">More from our clients</h2><div class="masonry">${testimonials.map((q) => quoteCard(q)).join('')}</div></section>
   <div class="wrap section section--tight">${callbackForm()}</div>`,
 }));
 
@@ -596,6 +693,8 @@ const mdPages = [
   ['careers', '/careers/', [{ t: 'Careers' }]],
   ['accreditation', '/accreditation/', [{ t: 'About', u: '/about/' }, { t: 'Accreditation' }]],
   ['policies', '/policies/', [{ t: 'Regulation & complaints' }]],
+  ['agriculture', '/agriculture/', [{ t: 'Services', u: '/services/' }, { t: 'Farming & rural land' }]],
+  ['someone-has-died', '/someone-has-died/', [{ t: 'Services', u: '/services/' }, { t: 'When someone has died' }]],
   ['community', '/community/', [{ t: 'About', u: '/about/' }, { t: 'Community & social responsibility' }]],
   ['privacy', '/privacy/', [{ t: 'Privacy notice' }]],
   ['terms', '/terms/', [{ t: 'Website terms' }]],
@@ -611,6 +710,10 @@ for (const [name, path, cr] of mdPages) {
     extra = `<section class="band band--tint"><div class="wrap section"><div class="stats">${site.stats.map((x) => `<div class="reveal"><span class="big">${esc(x.value)}</span><p>${esc(x.label)}</p></div>`).join('')}</div></div></section>
     <section class="section wrap"><div class="section__head reveal"><div>${eyebrow('Our partners')}<h2>The people behind the firm</h2></div>${btn('/people/', `Meet everyone ${icon('arrow')}`, 'text')}</div><div class="people-grid">${team.filter((p) => p.partner).map(personCard).join('')}</div></section>`;
   }
+  if (name === 'agriculture') {
+    const ag = ['TobyBarnes', 'GregCloke', 'StuartTansley', 'HollyDurrant', 'JustinWallace', 'RichardAllin'].map((id) => byId[id]);
+    extra = `<section class="band band--tint"><div class="wrap section"><div class="section__head reveal"><div>${eyebrow('Your team')}<h2>Rural specialists across our teams</h2></div></div><div class="people-grid">${ag.map(personCard).join('')}</div></div></section>`;
+  }
   if (name === 'accreditation') {
     extra = `<section class="band band--tint"><div class="wrap section"><div class="accred">${site.accreditations.map((a) => `<div class="accred__item reveal"><span class="accred__logo"><img src="/images/${a.logo}" alt="" loading="lazy"></span><strong>${esc(a.name)}</strong><p>${esc(a.text)}</p></div>`).join('')}</div></div></section>`;
   }
@@ -622,10 +725,11 @@ for (const [name, path, cr] of mdPages) {
   const aside = s
     ? `<aside class="aside">${toc}<div class="aside__card"><p class="eyebrow eyebrow--dark">Get a quote</p><p class="aside__lead">Talk to our <strong>${esc(s.short.toLowerCase())}</strong> team for costs for your matter.</p>${btn('#callback', `Request a callback ${icon('arrow')}`, 'primary', ' data-block')}<a class="link-arrow" href="${s.url}">About ${esc(s.title)} ${icon('arrow')}</a></div></aside>`
     : toc ? `<aside class="aside">${toc}</aside>` : '';
-  const body = `${pageHero({ eyebrowText: pg.eyebrow, title: esc(pg.title), lede: pg.lede, crumbsItems: cr })}
+  const heroAside = name === 'agriculture' ? `<div class="svc-card rise"><div class="svc-card__art">${patternSVG('agriculture', { animate: true, id: 'ag' })}</div><div class="svc-card__body"><span class="eyebrow eyebrow--dark">Agricultural Law Association members</span><p>Farm and land sales, renewables, diversification and succession — from one local firm.</p>${btn('#callback', `Talk to our rural team ${icon('arrow')}`)}</div></div>` : '';
+  const body = `${pageHero({ eyebrowText: pg.eyebrow, title: esc(pg.title), lede: pg.lede, crumbsItems: cr, aside: heroAside })}
   <div class="wrap section ${aside ? 'with-aside' : 'narrow'}"><article class="prose">${pg.html}</article>${aside}</div>
   ${extra}
-  ${['privacy', 'terms', 'policies'].includes(name) ? '' : `<div class="wrap section section--tight">${callbackForm(s ? s.slug : '')}</div>`}`;
+  ${['privacy', 'terms', 'policies'].includes(name) ? '' : `<div class="wrap section section--tight">${callbackForm(name === 'agriculture' ? 'agriculture' : s ? s.slug : '')}</div>`}`;
   emit(path, layout({ title: `${pg.title} | Brewer Harding & Rowe Solicitors`, description: pg.lede, path, body }));
 }
 
@@ -642,7 +746,7 @@ await mkdir(DIST, { recursive: true });
 if (await exists(join(root, 'public'))) await cp(join(root, 'public'), DIST, { recursive: true });
 await cp(join(root, 'src/assets'), join(DIST, 'assets'), { recursive: true });
 await mkdir(join(DIST, 'patterns'), { recursive: true });
-for (const s of services) await writeFile(join(DIST, 'patterns', `${s.slug}.svg`), patternSVG(s.slug));
+for (const slug of [...services.map((x) => x.slug), 'agriculture']) await writeFile(join(DIST, 'patterns', `${slug}.svg`), patternSVG(slug));
 for (const { path, html } of out) {
   const file = path.endsWith('.html') ? join(DIST, path) : join(DIST, path, 'index.html');
   await mkdir(dirname(file), { recursive: true });
