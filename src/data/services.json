@@ -12,17 +12,59 @@
     "lede": "Are you looking for a solicitor to help you buy a house or flat in North Devon, Torridge or anywhere in England? Our efficient conveyancing team will take the worry out of buying, selling or refinancing your home.",
     "highlight": "Fixed fees for residential conveyancing, so you know exactly what you’ll pay from the start.",
     "cta": "Get a conveyancing quote",
-    "offer": "We’ll wrap it up quickly.",
-    "list": ["House and flat purchases and sales", "Agricultural land acquisitions and disposals", "Land development and buy to let", "Leasehold and freehold plot development", "Land and property auctions", "Advising on equity release mortgages", "Re-mortgages and shared ownership"],
+    "offer": "Fixed fee conveyancing",
+    "list": [
+      "House and flat purchases and sales",
+      "Agricultural land acquisitions and disposals",
+      "Land development and buy to let",
+      "Leasehold and freehold plot development",
+      "Land and property auctions",
+      "Advising on equity release mortgages",
+      "Re-mortgages and shared ownership"
+    ],
     "sections": [
-      { "h": "Buying & selling a property", "p": ["We provide specialist advice on all aspects of residential conveyancing, and keep you informed at every stage of your sale or purchase."] },
-      { "h": "Shared ownership & re-mortgages", "p": ["If you are considering taking out a new mortgage or changing your mortgage lender, one of our conveyancing team can provide a speedy and personal service with the minimum of fuss, all at a competitive price. The details of the various shared ownership schemes can be complicated, and we will offer advice and support to guide you through the process."] },
-      { "h": "Agricultural", "p": ["Our specialist agricultural solicitors have knowledge and experience in agricultural law, farming and rural issues — from property transactions and advice on business structures, including partnerships and companies, to diversification and succession planning for families, including Inheritance Tax advice."] },
-      { "h": "Fees", "p": ["We offer fixed fees for our residential conveyancing services, so you’ll know exactly how much you’ll need to pay from the start of the process."] }
+      {
+        "h": "Buying & selling a property",
+        "p": [
+          "We provide specialist advice on all aspects of residential conveyancing, and keep you informed at every stage of your sale or purchase."
+        ]
+      },
+      {
+        "h": "Shared ownership & re-mortgages",
+        "p": [
+          "If you are considering taking out a new mortgage or changing your mortgage lender, one of our conveyancing team can provide a speedy and personal service with the minimum of fuss, all at a competitive price. The details of the various shared ownership schemes can be complicated, and we will offer advice and support to guide you through the process."
+        ]
+      },
+      {
+        "h": "Agricultural",
+        "p": [
+          "Our specialist agricultural solicitors have knowledge and experience in agricultural law, farming and rural issues — from property transactions and advice on business structures, including partnerships and companies, to diversification and succession planning for families, including Inheritance Tax advice."
+        ]
+      },
+      {
+        "h": "Fees",
+        "p": [
+          "We offer fixed fees for our residential conveyancing services, so you’ll know exactly how much you’ll need to pay from the start of the process."
+        ]
+      }
     ],
     "costGuide": "conveyancing",
-    "download": { "label": "Download our free conveyancing guide", "file": "Docs/Conveyancing_Guide.pdf" },
-    "team": ["TobyBarnes", "TimNock", "ClaireWay", "JackieRay", "SarahBourke", "SarahJames", "AmyToop", "JackBorer", "GeorginaSchofield", "StephanieSherrin"],
+    "download": {
+      "label": "Download our free conveyancing guide",
+      "file": "Docs/Conveyancing_Guide.pdf"
+    },
+    "team": [
+      "TobyBarnes",
+      "TimNock",
+      "ClaireWay",
+      "JackieRay",
+      "SarahBourke",
+      "SarahJames",
+      "AmyToop",
+      "JackBorer",
+      "GeorginaSchofield",
+      "StephanieSherrin"
+    ],
     "testimonials": [
       "Nicola Emo was recommended by a friend and I can't believe how lucky I feel to have found your Firm. Nicola's help was invaluable and friendly.",
       "We have used Brewer Harding & Rowe many times and would not go anywhere else, at present we are using your conveyancing department at the Barnstaple office.",
@@ -42,15 +84,49 @@
     "lede": "Completing a Will is vital in protecting your family wealth and making sure your home, money and possessions are passed on in line with your wishes. We advise on all aspects of Wills, Trusts and Lasting Powers of Attorney and will agree a fixed fee with you at the outset.",
     "highlight": "BHR Family Protect: combine a Will with a Lasting Power of Attorney and/or a Trust and reduce the overall cost.",
     "cta": "Book a Will appointment",
-    "offer": "For a fixed fee.",
-    "list": ["Reviewing your circumstances", "Making a Will to meet your needs", "Lasting Power of Attorney", "Trusts and lifetime gifts", "Appointment of executors", "Tax and Inheritance Tax advice", "Caring for the elderly", "Property transfer and co-ownership"],
-    "sections": [
-      { "h": "Updating & storing Wills", "p": ["Everyone should have an up-to-date Will, whether you have a little or a lot. Although a ‘do it yourself’ or cheap Will may be tempting, this is often a false economy. Help and advice from one of our qualified lawyers can make an enormous difference and save money whilst protecting your assets."] },
-      { "h": "Trusts", "p": ["Trusts take many forms, can be extremely flexible and may help protect your family wealth. A Trust may also help mitigate Capital Gains Tax and Inheritance Tax. We can give you professional advice on the most worthwhile trust for you and your beneficiaries."] },
-      { "h": "BHR Family Protect", "p": ["If you combine making a Will with a Lasting Power of Attorney and/or a Trust, our BHR Family Protect scheme will reduce the overall cost and, perhaps more importantly, give you the reassurance that you have taken the necessary steps to protect your family wealth for the next generation."] }
+    "offer": "Fixed fee Wills",
+    "list": [
+      "Reviewing your circumstances",
+      "Making a Will to meet your needs",
+      "Lasting Power of Attorney",
+      "Trusts and lifetime gifts",
+      "Appointment of executors",
+      "Tax and Inheritance Tax advice",
+      "Caring for the elderly",
+      "Property transfer and co-ownership"
     ],
-    "download": { "label": "Download the BHR Family Protect guide", "file": "Docs/Family_Protect_Guide.pdf" },
-    "team": ["JustinWallace", "RichardAllin", "RebeccaChappell", "DonnaMcNulty", "JoelyWalker", "MichelleWilliams"],
+    "sections": [
+      {
+        "h": "Updating & storing Wills",
+        "p": [
+          "Everyone should have an up-to-date Will, whether you have a little or a lot. Although a ‘do it yourself’ or cheap Will may be tempting, this is often a false economy. Help and advice from one of our qualified lawyers can make an enormous difference and save money whilst protecting your assets."
+        ]
+      },
+      {
+        "h": "Trusts",
+        "p": [
+          "Trusts take many forms, can be extremely flexible and may help protect your family wealth. A Trust may also help mitigate Capital Gains Tax and Inheritance Tax. We can give you professional advice on the most worthwhile trust for you and your beneficiaries."
+        ]
+      },
+      {
+        "h": "BHR Family Protect",
+        "p": [
+          "If you combine making a Will with a Lasting Power of Attorney and/or a Trust, our BHR Family Protect scheme will reduce the overall cost and, perhaps more importantly, give you the reassurance that you have taken the necessary steps to protect your family wealth for the next generation."
+        ]
+      }
+    ],
+    "download": {
+      "label": "Download the BHR Family Protect guide",
+      "file": "Docs/Family_Protect_Guide.pdf"
+    },
+    "team": [
+      "JustinWallace",
+      "RichardAllin",
+      "RebeccaChappell",
+      "DonnaMcNulty",
+      "JoelyWalker",
+      "MichelleWilliams"
+    ],
     "testimonials": [
       "I thought the whole matter was dealt with sympathetically, promptly, and advice was exceptional. All involved were very friendly, patient and helpful. Thank you for your straightforward advice and clear explanations.",
       "Excellent service all round from Richard Allin and the staff at Barnstaple. I was given plenty of time to consider options and advice on matters I needed help with. Thank you!",
@@ -70,14 +146,43 @@
     "lede": "When family life gets tough, as one of North Devon’s most extensive and experienced teams of qualified family law solicitors we provide specialist, sensitive advice whilst keeping the emotional and financial costs to a minimum.",
     "highlight": "A free initial consultation, in the strictest confidence.",
     "cta": "Book a free initial consultation",
-    "offer": "A family matter? Get in touch for a free initial consultation.",
-    "list": ["Separation and relationship breakdown", "Children and childcare", "Pre-nuptial agreements", "Cohabitation and living together agreements", "Domestic abuse", "Divorce and civil partnership dissolution", "Civil partnerships", "Property, assets and finance"],
-    "sections": [
-      { "h": "Divorce, separation & child matters", "p": ["If you are married and considering divorce, unmarried and cohabiting, in a civil partnership dispute or need help in making arrangements for children, our specialist solicitors will provide appropriate legal advice, all in the strictest confidence."] },
-      { "h": "Prenuptial agreements", "p": ["Whilst it may not be the most romantic start to married life, prenuptial agreements are becoming a more accepted part of preparing for a modern marriage or partnership, and can reduce the possibility of costly arguments over property and other assets if your relationship does not work out."] },
-      { "h": "Domestic abuse", "p": ["Domestic abuse includes many types of behaviour, including physical violence, bullying, intimidation and financial control. If you are suffering domestic abuse, harassment or violence, measures can be taken to help ensure your safety and to protect you and your children."] }
+    "offer": "Free initial consultation",
+    "list": [
+      "Separation and relationship breakdown",
+      "Children and childcare",
+      "Pre-nuptial agreements",
+      "Cohabitation and living together agreements",
+      "Domestic abuse",
+      "Divorce and civil partnership dissolution",
+      "Civil partnerships",
+      "Property, assets and finance"
     ],
-    "team": ["AndrewWoo", "EmilySouch", "GraceBeese", "LeanneMcKenzie"],
+    "sections": [
+      {
+        "h": "Divorce, separation & child matters",
+        "p": [
+          "If you are married and considering divorce, unmarried and cohabiting, in a civil partnership dispute or need help in making arrangements for children, our specialist solicitors will provide appropriate legal advice, all in the strictest confidence."
+        ]
+      },
+      {
+        "h": "Prenuptial agreements",
+        "p": [
+          "Whilst it may not be the most romantic start to married life, prenuptial agreements are becoming a more accepted part of preparing for a modern marriage or partnership, and can reduce the possibility of costly arguments over property and other assets if your relationship does not work out."
+        ]
+      },
+      {
+        "h": "Domestic abuse",
+        "p": [
+          "Domestic abuse includes many types of behaviour, including physical violence, bullying, intimidation and financial control. If you are suffering domestic abuse, harassment or violence, measures can be taken to help ensure your safety and to protect you and your children."
+        ]
+      }
+    ],
+    "team": [
+      "AndrewWoo",
+      "EmilySouch",
+      "GraceBeese",
+      "LeanneMcKenzie"
+    ],
     "testimonials": [
       "Andrew Woo was fab and I couldn't ask for a better solicitor.",
       "Mr Woo was excellent in telling me exactly where I stood with the law and translated 'legal' terminology.",
@@ -97,15 +202,50 @@
     "lede": "Our solicitors are experienced in all types of dispute. We focus on giving clear, practical advice at an early stage — we’ll discuss what you want to achieve, then explore the options for getting there, considering the practical as well as the legal solutions.",
     "highlight": "No Win No Fee and fixed fee agreements where appropriate, and a free initial discussion.",
     "cta": "Get a free case assessment",
-    "offer": "For a free initial discussion.",
-    "list": ["Property and boundary disputes", "Cohabitation and unmarried couples", "Medical negligence", "Will or inheritance disputes", "Landlord and tenant", "Professional negligence claims", "Personal injury", "Contract disputes and consumer law"],
-    "sections": [
-      { "h": "Resolving disputes without court", "p": ["There is now more focus than ever on resolving disputes without the involvement of the Court. There are many settlement options, collectively known as Alternative Dispute Resolution, including mediation, arbitration and early neutral evaluation. We will discuss the most appropriate form of ADR for your dispute and guide you through the process.", "Some disputes cannot be resolved without the Courts and, where this is the case, our team is well placed to provide expert representation, guiding you through each step with clear, practical advice."] },
-      { "h": "Wills & inheritance disputes", "p": ["We offer specialist advice to executors, trustees, administrators, beneficiaries and disappointed beneficiaries who may wish to dispute a Will. Our team can help resolve probate or inheritance claims and disputes about the administration of a Will."] },
-      { "h": "Property disputes", "p": ["Whether you are a home owner, a landlord or a tenant, if you are in a dispute about your property we can help. We will give you practical legal advice on how to proceed, and represent you in Court proceedings should they become necessary."] },
-      { "h": "Costs", "p": ["We understand that costs are always a concern. We will discuss costs with you at an early stage and keep you updated throughout your matter. We offer a range of funding options, including No Win No Fee and fixed fee agreements where appropriate."] }
+    "offer": "Free initial discussion",
+    "list": [
+      "Property and boundary disputes",
+      "Cohabitation and unmarried couples",
+      "Medical negligence",
+      "Will or inheritance disputes",
+      "Landlord and tenant",
+      "Professional negligence claims",
+      "Personal injury",
+      "Contract disputes and consumer law"
     ],
-    "team": ["TimWatson", "RobertBourne", "GeorgiaGibbons", "PennyBeales"],
+    "sections": [
+      {
+        "h": "Resolving disputes without court",
+        "p": [
+          "There is now more focus than ever on resolving disputes without the involvement of the Court. There are many settlement options, collectively known as Alternative Dispute Resolution, including mediation, arbitration and early neutral evaluation. We will discuss the most appropriate form of ADR for your dispute and guide you through the process.",
+          "Some disputes cannot be resolved without the Courts and, where this is the case, our team is well placed to provide expert representation, guiding you through each step with clear, practical advice."
+        ]
+      },
+      {
+        "h": "Wills & inheritance disputes",
+        "p": [
+          "We offer specialist advice to executors, trustees, administrators, beneficiaries and disappointed beneficiaries who may wish to dispute a Will. Our team can help resolve probate or inheritance claims and disputes about the administration of a Will."
+        ]
+      },
+      {
+        "h": "Property disputes",
+        "p": [
+          "Whether you are a home owner, a landlord or a tenant, if you are in a dispute about your property we can help. We will give you practical legal advice on how to proceed, and represent you in Court proceedings should they become necessary."
+        ]
+      },
+      {
+        "h": "Costs",
+        "p": [
+          "We understand that costs are always a concern. We will discuss costs with you at an early stage and keep you updated throughout your matter. We offer a range of funding options, including No Win No Fee and fixed fee agreements where appropriate."
+        ]
+      }
+    ],
+    "team": [
+      "TimWatson",
+      "RobertBourne",
+      "GeorgiaGibbons",
+      "PennyBeales"
+    ],
     "testimonials": [
       "Always responded efficiently and showed understanding.",
       "A most pleasurable & helpful experience which made a stressful time much more bearable. Thank you."
@@ -124,15 +264,47 @@
     "lede": "There are many legal matters to sort out when someone dies, and it can be a very demanding and emotional time. Whether you are an executor or next of kin, our specialist solicitors will provide practical help and clearly explain all the options for probate and administration of the estate.",
     "highlight": "Fixed fee probate — and we never charge a percentage of the estate.",
     "cta": "Talk to our probate team",
-    "offer": "Call now for advice and guidance.",
-    "list": ["Fixed fee probate", "Obtaining the grant of probate", "Grant only, advise and assist, or full administration", "Dealing with estate accounts", "Valuation of the estate", "Inheritance Tax liability advice", "Trusts"],
+    "offer": "Fixed fee probate",
+    "list": [
+      "Fixed fee probate",
+      "Obtaining the grant of probate",
+      "Grant only, advise and assist, or full administration",
+      "Dealing with estate accounts",
+      "Valuation of the estate",
+      "Inheritance Tax liability advice",
+      "Trusts"
+    ],
     "sections": [
-      { "h": "Estate administration", "p": ["Brewer Harding & Rowe deal with a large share of probate and estate administration in North Devon. We advise on all aspects and can tailor our service to suit your needs at this difficult time."] },
-      { "h": "What if there is no Will?", "p": ["If a person dies without leaving a Will they have died intestate, and their estate may not pass entirely to the surviving partner or children. We can advise on the complex intestacy rules. This is especially important for unmarried couples or those with stepchildren."] },
-      { "h": "What to do first", "p": ["When someone dies it is important to speak to a solicitor as soon as possible. Our probate team are qualified, experienced and sensitive, and can be contacted out of hours with any urgent queries."] }
+      {
+        "h": "Estate administration",
+        "p": [
+          "Brewer Harding & Rowe deal with a large share of probate and estate administration in North Devon. We advise on all aspects and can tailor our service to suit your needs at this difficult time."
+        ]
+      },
+      {
+        "h": "What if there is no Will?",
+        "p": [
+          "If a person dies without leaving a Will they have died intestate, and their estate may not pass entirely to the surviving partner or children. We can advise on the complex intestacy rules. This is especially important for unmarried couples or those with stepchildren."
+        ]
+      },
+      {
+        "h": "What to do first",
+        "p": [
+          "When someone dies it is important to speak to a solicitor as soon as possible. Our probate team are qualified, experienced and sensitive, and can be contacted out of hours with any urgent queries."
+        ]
+      }
     ],
     "costGuide": "probate",
-    "team": ["JustinWallace", "RichardAllin", "RebeccaChappell", "DonnaMcNulty", "JoelyWalker", "JustineJewell", "SarahSavage", "ClaireLouisePortsmouth"],
+    "team": [
+      "JustinWallace",
+      "RichardAllin",
+      "RebeccaChappell",
+      "DonnaMcNulty",
+      "JoelyWalker",
+      "JustineJewell",
+      "SarahSavage",
+      "ClaireLouisePortsmouth"
+    ],
     "testimonials": [
       "Justin was very helpful and friendly and made, what we thought was going to be complicated, very simple.",
       "Mr Wallace did exactly what he said he would in the time frame he had recommended. So refreshing and an example to others."
@@ -151,13 +323,42 @@
     "lede": "Medical treatment in the UK is, on the whole, amongst the best in the world. But people make mistakes, and when healthcare professionals do, the consequences can be very serious. If you believe a mistake has been made in your treatment or a loved one’s, it is important to get expert legal advice as soon as possible.",
     "highlight": "A free initial consultation, and No Win No Fee in the right circumstances.",
     "cta": "Check if you have a claim",
-    "offer": "For a free initial discussion.",
-    "list": ["Missed fracture and orthopaedic claims", "Missed cancer diagnosis", "Birth injury claims", "Claims against your GP", "Wrongful or delayed diagnosis", "Pressure sores", "Surgical mistakes"],
+    "offer": "Free initial consultation",
+    "list": [
+      "Missed fracture and orthopaedic claims",
+      "Missed cancer diagnosis",
+      "Birth injury claims",
+      "Claims against your GP",
+      "Wrongful or delayed diagnosis",
+      "Pressure sores",
+      "Surgical mistakes"
+    ],
     "sections": [
-      { "h": "How we work", "p": ["We offer a free initial consultation to discuss a potential claim. We will explain what steps are needed to investigate the treatment received and advise you on whether you have a claim for compensation.", "We recognise that a claim is likely to involve discussing private issues. That is why we deal with every claim sensitively and compassionately, whilst providing clear and practical legal advice."] },
-      { "h": "Medical misdiagnosis", "p": ["When your GP or hospital consultant makes a mistake or fails to take proper care — for example by misinterpreting test results, not examining you properly or diagnosing the wrong condition — you may be able to claim for negligent treatment."] },
-      { "h": "Surgery malpractice compensation", "p": ["If you’ve experienced errors in surgery or suffered injury, pain or long-lasting health problems afterwards, you may be able to claim compensation. We’ll handle your case with sensitivity and help you access the right support to make the best recovery possible."] },
-      { "h": "No Win No Fee", "p": ["We offer a free assessment of your potential claim and will tell you if we can help and what the possible costs might be. Our charging is clear and transparent from the outset. We may be able to act on a No Win No Fee basis and can arrange After the Event insurance to protect you if your claim is unsuccessful."] }
+      {
+        "h": "How we work",
+        "p": [
+          "We offer a free initial consultation to discuss a potential claim. We will explain what steps are needed to investigate the treatment received and advise you on whether you have a claim for compensation.",
+          "We recognise that a claim is likely to involve discussing private issues. That is why we deal with every claim sensitively and compassionately, whilst providing clear and practical legal advice."
+        ]
+      },
+      {
+        "h": "Medical misdiagnosis",
+        "p": [
+          "When your GP or hospital consultant makes a mistake or fails to take proper care — for example by misinterpreting test results, not examining you properly or diagnosing the wrong condition — you may be able to claim for negligent treatment."
+        ]
+      },
+      {
+        "h": "Surgery malpractice compensation",
+        "p": [
+          "If you’ve experienced errors in surgery or suffered injury, pain or long-lasting health problems afterwards, you may be able to claim compensation. We’ll handle your case with sensitivity and help you access the right support to make the best recovery possible."
+        ]
+      },
+      {
+        "h": "No Win No Fee",
+        "p": [
+          "We offer a free assessment of your potential claim and will tell you if we can help and what the possible costs might be. Our charging is clear and transparent from the outset. We may be able to act on a No Win No Fee basis and can arrange After the Event insurance to protect you if your claim is unsuccessful."
+        ]
+      }
     ],
     "results": [
       "A six-figure sum for a widow whose husband died following a failure to treat a liver condition — a claim against a hospital trust and GP.",
@@ -165,7 +366,10 @@
       "An early admission of liability for a client incorrectly diagnosed with Alzheimer’s disease.",
       "A five-figure sum for a client who suffered a delay in diagnosis of a fracture to her foot."
     ],
-    "team": ["TimWatson", "PennyBeales"],
+    "team": [
+      "TimWatson",
+      "PennyBeales"
+    ],
     "testimonials": [
       "Dealt with us sympathetically and with professionalism, thank you Tim Watson.",
       "Tim Watson is amazingly helpful and understanding of any situation and lack of knowledge."
@@ -184,14 +388,38 @@
     "lede": "Problems with your employment, employer or employee can be an extremely stressful and upsetting time. Our specialist team provides supportive, cost-effective advice so you are fully aware of your employment rights.",
     "highlight": "Settlement agreement advice from £500 plus VAT, and a free initial discussion.",
     "cta": "Speak to an employment lawyer",
-    "offer": "For a free initial discussion.",
-    "list": ["Employment Tribunal representation", "Unfair and constructive dismissal", "Maternity and paternity rights", "Redundancy", "Grievance and disciplinary procedures", "Bullying or harassment", "Breach of contract", "Equality Act claims", "Restrictive covenants"],
+    "offer": "Free initial discussion",
+    "list": [
+      "Employment Tribunal representation",
+      "Unfair and constructive dismissal",
+      "Maternity and paternity rights",
+      "Redundancy",
+      "Grievance and disciplinary procedures",
+      "Bullying or harassment",
+      "Breach of contract",
+      "Equality Act claims",
+      "Restrictive covenants"
+    ],
     "sections": [
-      { "h": "Settlement agreements", "p": ["If the relationship between you and your employer has irretrievably broken down, we can negotiate a financial package for you to leave in return for agreeing not to pursue employment claims. We can also advise you on a settlement agreement drafted by your employer."] },
-      { "h": "Unfair dismissal", "p": ["If you believe you have been unfairly dismissed, have a claim for constructive dismissal or your employer has breached your contract, we can advise on your legal rights and seek to resolve your dispute.", "If your dispute cannot be resolved without litigation, we can issue a claim and represent you at an Employment Tribunal, exploring the funding options available — including legal expenses insurance and Contingency Fee Agreements."] }
+      {
+        "h": "Settlement agreements",
+        "p": [
+          "If the relationship between you and your employer has irretrievably broken down, we can negotiate a financial package for you to leave in return for agreeing not to pursue employment claims. We can also advise you on a settlement agreement drafted by your employer."
+        ]
+      },
+      {
+        "h": "Unfair dismissal",
+        "p": [
+          "If you believe you have been unfairly dismissed, have a claim for constructive dismissal or your employer has breached your contract, we can advise on your legal rights and seek to resolve your dispute.",
+          "If your dispute cannot be resolved without litigation, we can issue a claim and represent you at an Employment Tribunal, exploring the funding options available — including legal expenses insurance and Contingency Fee Agreements."
+        ]
+      }
     ],
     "costGuide": "employment",
-    "team": ["RobertBourne", "GeorgiaGibbons"],
+    "team": [
+      "RobertBourne",
+      "GeorgiaGibbons"
+    ],
     "testimonials": [
       "Overall incredibly satisfied with the service received. BHR are reliable, trustworthy and highly professional.",
       "Efficiency, approachable, good team so not reliant on one person.",
@@ -211,14 +439,45 @@
     "lede": "Our specialist commercial team advises a wide range of businesses across a wide area, with expert legal advice expressed in a clear and practical way.",
     "highlight": "Members of the Agricultural Law Association — advising farms, estates and firms alike.",
     "cta": "Talk to our business team",
-    "offer": "For a free initial discussion.",
-    "list": ["Business advice", "Buying or selling a business", "Commercial law", "Commercial property", "Company, LLP, partnership and sole trader", "Commercial agreements", "Partnership agreements", "Business tenancies"],
-    "sections": [
-      { "h": "Company & business law", "p": ["It is critical to get the legal framework and paperwork right for your business. Our commercial team can help you create clear business structures and contracts that reflect your commercial needs and help protect your business from risk."] },
-      { "h": "Commercial conveyancing", "p": ["When acquiring, selling or letting commercial property as an owner, occupier, investor or developer, you need reliable, expert and independent advice. We work closely with you and other property professionals to deliver cost-effective legal services as quickly as possible."] },
-      { "h": "Buying or selling a business", "p": ["Buying or selling a business can be one of the most important things you or your company will ever do. Our commercial team minimises your risk by focusing on the detail — preparing and drafting the documents required, and advising in practical terms on everything that needs to be taken into account."] }
+    "offer": "Free initial discussion",
+    "list": [
+      "Business advice",
+      "Buying or selling a business",
+      "Commercial law",
+      "Commercial property",
+      "Company, LLP, partnership and sole trader",
+      "Commercial agreements",
+      "Partnership agreements",
+      "Business tenancies"
     ],
-    "team": ["GregCloke", "StuartTansley", "HollyDurrant", "HannahHeywood", "LucyGoamanCotter", "YasminPirrone"],
+    "sections": [
+      {
+        "h": "Company & business law",
+        "p": [
+          "It is critical to get the legal framework and paperwork right for your business. Our commercial team can help you create clear business structures and contracts that reflect your commercial needs and help protect your business from risk."
+        ]
+      },
+      {
+        "h": "Commercial conveyancing",
+        "p": [
+          "When acquiring, selling or letting commercial property as an owner, occupier, investor or developer, you need reliable, expert and independent advice. We work closely with you and other property professionals to deliver cost-effective legal services as quickly as possible."
+        ]
+      },
+      {
+        "h": "Buying or selling a business",
+        "p": [
+          "Buying or selling a business can be one of the most important things you or your company will ever do. Our commercial team minimises your risk by focusing on the detail — preparing and drafting the documents required, and advising in practical terms on everything that needs to be taken into account."
+        ]
+      }
+    ],
+    "team": [
+      "GregCloke",
+      "StuartTansley",
+      "HollyDurrant",
+      "HannahHeywood",
+      "LucyGoamanCotter",
+      "YasminPirrone"
+    ],
     "testimonials": [
       "As always Greg Cloke is excellent and a pleasure dealing with.",
       "All matters dealt with in a friendly and efficient manner. Thank you.",

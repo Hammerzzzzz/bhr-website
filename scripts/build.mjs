@@ -120,15 +120,15 @@ const officeCard = (o) => {
 </article>`;
 };
 
-const callbackForm = (selected = '', { heading = 'Talk to us about your situation.', dark = true } = {}) => `
+const callbackForm = (selected = '', { heading = 'Talk to us about your requirements.', dark = true } = {}) => `
 <section class="callback ${dark ? 'callback--dark' : ''}" id="callback" aria-labelledby="callback-title">
   <div class="callback__intro">
     <h2 id="callback-title">${esc(heading)}</h2>
-    <p>Leave your details and the right specialist will call you back. Prefer to talk now? Call <a href="${tel(site.mainPhone)}">${esc(site.mainPhone)}</a> or email <a href="mailto:${site.email}">${esc(site.email)}</a>.</p>
+    <p>Leave your details and the right specialist will call you back. Would you rather talk now? Call <a href="${tel(site.mainPhone)}">${esc(site.mainPhone)}</a> or email <a href="mailto:${site.email}">${esc(site.email)}</a>.</p>
     <ul class="ticks">
-      <li>${icon('check')} Free initial discussion for many matters</li>
-      <li>${icon('check')} Fixed fees wherever the work allows</li>
-      <li>${icon('check')} Confidential — we never share your enquiry</li>
+      <li>${icon('check')} A free initial discussion for many matters</li>
+      <li>${icon('check')} Fixed fees wherever possible</li>
+      <li>${icon('check')} Your enquiry is handled in confidence</li>
     </ul>
   </div>
   <form class="form" data-callback data-endpoint="${esc(site.formEndpoint || '')}" data-email="${esc(site.email)}" novalidate>
@@ -139,11 +139,11 @@ const callbackForm = (selected = '', { heading = 'Talk to us about your situatio
       <label>I need help with<select name="area">${services.map((s) => `<option value="${esc(s.title)}"${s.slug === selected ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}<option value="Something else">Something else</option></select></label>
       <label>Preferred office<select name="office">${site.offices.map((o) => `<option>${esc(o.name)}</option>`).join('')}<option>No preference</option></select></label>
       <label>Best time to call<select name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>
-      <label class="span-2"><span>A little about your matter <span class="opt">(optional)</span></span><textarea name="message" rows="3"></textarea></label>
+      <label class="span-2"><span>Brief details of your enquiry <span class="opt">(optional)</span></span><textarea name="message" rows="3"></textarea></label>
       <label class="hp" aria-hidden="true">Leave blank<input name="company" tabindex="-1" autocomplete="off"></label>
       <label class="check span-2"><input type="checkbox" name="consent" required><span>I agree to Brewer Harding &amp; Rowe contacting me about my enquiry, as set out in the <a href="/privacy/">Privacy notice</a>.</span></label>
     </div>
-    <button class="btn btn--primary btn--block" type="submit">Request my callback ${icon('arrow')}</button>
+    <button class="btn btn--primary btn--block" type="submit">Request a callback ${icon('arrow')}</button>
     <p class="form__status" role="status" aria-live="polite"></p>
   </form>
 </section>`;
@@ -207,7 +207,7 @@ const footer = () => `
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer__cta reveal">
-      <div><h2>Need advice? We’re here to help.</h2><p>Speak to a specialist at your nearest office.</p></div>
+      <div><h2>Need legal advice? We’re here to help.</h2><p>Speak to a specialist at your nearest office.</p></div>
       <div class="footer__phones">${site.offices.map((o) => `<a href="${tel(o.phone)}"><span>${esc(o.name)}</span><strong>${esc(o.phone)}</strong></a>`).join('')}</div>
     </div>
     <div class="footer__cols">
@@ -285,35 +285,6 @@ ${footer()}
 </html>`;
 
 
-// ---------- North Devon map (hero) ----------
-const map = JSON.parse(await readFile(join(root, 'scripts/lib/devon-map.json'), 'utf8'));
-const devonMap = () => {
-  const pin = (slug, i, dx, anchor, dy = 8) => {
-    const o = site.offices.find((x) => x.slug === slug);
-    const [x, y] = map.places[slug];
-    return `<a class="map-pin" href="/offices/#${slug}" style="--d:${1.5 + i * 0.25}s" aria-label="${esc(o.name)} office, ${esc(o.street)}, ${esc(o.phone)}">
-      <circle class="map-pin__ring" cx="${x}" cy="${y}" r="15"/>
-      <circle class="map-pin__dot" cx="${x}" cy="${y}" r="9"/>
-      <text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}">${esc(o.name)}</text>
-    </a>`;
-  };
-  const [cx, cy] = map.places.combe;
-  return `<figure class="devon">
-  <svg viewBox="0 0 ${map.W} ${map.H}" role="img" aria-labelledby="map-title">
-    <title id="map-title">Map of the North Devon coast showing our offices in Barnstaple, Bideford and Braunton</title>
-    <text class="map-sea" x="${map.labels.channel[0]}" y="${map.labels.channel[1]}">Bristol Channel</text>
-    <text class="map-sea" x="${map.labels.bay[0]}" y="${map.labels.bay[1]}">Bideford Bay</text>
-    <path class="map-land" d="${map.land}"/>
-    <path class="map-coast" d="${map.coast}" pathLength="1"/>
-    <g class="map-origin" style="--d:2.4s"><circle cx="${cx}" cy="${cy}" r="7"/><text text-anchor="end" x="${cx - 4}" y="${cy - 44}">Combe Martin</text><text class="map-small" text-anchor="end" x="${cx - 4}" y="${cy - 20}">where we began, late 1700s</text></g>
-    ${pin('braunton', 0, -22, 'end')}
-    ${pin('barnstaple', 1, 6, 'end', 46)}
-    ${pin('bideford', 2, 24, 'start')}
-  </svg>
-  <figcaption>${site.offices.map((o) => `<a href="${tel(o.phone)}"><span>${esc(o.name)}</span><strong>${esc(o.phone)}</strong></a>`).join('')}</figcaption>
-</figure>`;
-};
-
 // ---------- pages ----------
 const out = [];
 const emit = (path, html) => out.push({ path, html });
@@ -324,18 +295,25 @@ const emit = (path, html) => out.push({ path, html });
   const partners = team.filter((p) => p.partner);
   const body = `
 <section class="hero">
-  <div class="hero__inner">
+  <div class="hero__inner hero__inner--type">
     <div class="hero__text rise">
-      <p class="pill"><span class="pulse" aria-hidden="true"></span>Barnstaple · Bideford · Braunton</p>
-      <h1>Clear, practical advice when you’re
+      <p class="pill"><span class="pulse" aria-hidden="true"></span>Solicitors in Barnstaple, Bideford &amp; Braunton</p>
+      <h1>Clear, practical legal advice when you’re
         <span class="rotator" aria-hidden="true"><span class="rotator__track">${[...heroServices, heroServices[0]].map((s) => `<span>${esc(s.hook)}.</span>`).join('')}</span></span>
         <span class="sr">moving home, making a Will, separating or growing a business.</span>
       </h1>
-      <p class="lede">72 people across three North Devon offices, giving straightforward legal advice to local families, farms and businesses — with fixed fees agreed up front wherever we can.</p>
-      <div class="actions">${btn('#finder', `Find the right lawyer ${icon('arrow')}`)}${btn(tel(site.mainPhone), `${icon('phone')} Call ${site.mainPhone}`, 'ghost')}</div>
-      <dl class="hero__stats">${site.stats.filter((s) => s.value !== '8').map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}</dl>
     </div>
-    <div class="hero__visual">${devonMap()}</div>
+    <div class="hero__row">
+      <div class="hero__intro rise">
+        <p class="lede">Our 72 people across three North Devon offices give straightforward advice to local families, farms and businesses, with fixed fees agreed at the outset wherever possible.</p>
+        <div class="actions">${btn('#callback', `Request a callback ${icon('arrow')}`)}${btn(tel(site.mainPhone), `${icon('phone')} Call ${site.mainPhone}`, 'ghost')}</div>
+      </div>
+      <nav class="quick rise" aria-labelledby="quick-title">
+        <p class="quick__title" id="quick-title">I need help with…</p>
+        <ul>${[["conveyancing-property", "Buying or selling a property"], ["wills-trusts", "Making a Will or Lasting Power of Attorney"], ["divorce-family", "Separation or divorce"], ["probate-estate-administration", "Dealing with an estate after a death"], ["dispute-resolution", "Resolving a dispute"], ["medical-negligence", "A medical negligence claim"], ["employment-law", "A problem at work"], ["business-law", "Advice for my business"]].map(([k, label]) => `<li><a href="${svc[k].url}">${esc(label)}${icon('arrow')}</a></li>`).join('')}</ul>
+      </nav>
+    </div>
+    <dl class="hero__stats">${site.stats.filter((s) => s.value !== '8').map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}</dl>
   </div>
 </section>
 
@@ -343,8 +321,8 @@ const emit = (path, html) => out.push({ path, html });
 
 <section class="section wrap" id="finder" aria-labelledby="finder-title">
   <div class="section__head reveal">
-    <div>${eyebrow('Start here')}<h2 id="finder-title">What do you need help with?</h2></div>
-    <p>Choose an area to see what’s involved, who you’ll work with and how to take the next step.</p>
+    <div>${eyebrow('Our services')}<h2 id="finder-title">Explore how we can help</h2></div>
+    <p>Choose an area of law to see what’s involved, who you’ll work with and how to take the next step.</p>
   </div>
   <div class="finder" data-finder>
     <div class="finder__tabs" role="tablist" aria-label="Areas of law">
@@ -372,13 +350,13 @@ const emit = (path, html) => out.push({ path, html });
 
 <section class="band band--tint"><div class="wrap section">
   <div class="split">
-    <div class="reveal">${eyebrow('Why Brewer Harding & Rowe')}<h2>Rooted in North Devon. Plain-spoken by habit.</h2>
+    <div class="reveal">${eyebrow('Why Brewer Harding & Rowe')}<h2>Rooted in North Devon for more than 200 years.</h2>
       <p class="muted">Richard Harding founded the firm in Combe Martin at the end of the 18th century. Through the Stallard years and the mergers that brought Brewers and Triggs Read &amp; Dart into the firm, one thing hasn’t changed: practical solutions and clear advice, whether you’re a long-standing local family or a new client.</p>
       ${btn('/about/', `Our story ${icon('arrow')}`, 'text')}
     </div>
     <div class="bento">
       <div class="bento__item reveal"><span class="big" data-count="72">72</span><p>people across Barnstaple, Bideford and Braunton — so there’s always someone local.</p></div>
-      <div class="bento__item reveal"><span class="big">Fixed</span><p>fees for residential conveyancing, probate and Wills. <a href="/costs/conveyancing/">See our prices</a>.</p></div>
+      <div class="bento__item reveal"><span class="big">Fixed</span><p>fees for residential conveyancing and Wills, and fixed fee probate. <a href="/costs/conveyancing/">See our prices</a>.</p></div>
       <div class="bento__item reveal"><span class="big" data-count="8">8</span><p>specialist areas of law, from home moves and family matters to farms and businesses.</p></div>
       <div class="bento__item bento__item--dark reveal"><span class="big big--sm">BHR Family Protect</span><p>Combine a Will with a Lasting Power of Attorney and/or a Trust, for less.</p><a class="link-arrow" href="/services/wills-trusts/">Find out more ${icon('arrow')}</a></div>
     </div>
@@ -389,14 +367,14 @@ const emit = (path, html) => out.push({ path, html });
   <h2 class="reveal">What happens when you get in touch</h2>
   <ol class="steps">
     <li class="reveal"><span>01</span><strong>Tell us what you need</strong><p>Call your nearest office or request a callback online — it takes under a minute.</p></li>
-    <li class="reveal"><span>02</span><strong>Speak to a specialist</strong><p>We match you with the right person in the right team, not a call centre.</p></li>
-    <li class="reveal"><span>03</span><strong>Know the cost</strong><p>A clear quote — fixed wherever the work allows — before anything starts.</p></li>
-    <li class="reveal"><span>04</span><strong>We see it through</strong><p>Regular updates in plain English until your matter is complete.</p></li>
+    <li class="reveal"><span>02</span><strong>Speak to a specialist</strong><p>We put you in touch with the right person in the right team.</p></li>
+    <li class="reveal"><span>03</span><strong>Know the cost</strong><p>We explain our fees before any work begins, with a fixed fee wherever possible.</p></li>
+    <li class="reveal"><span>04</span><strong>We see it through</strong><p>You’ll get regular updates in plain English until your matter is complete.</p></li>
   </ol>
 </section>
 
 <section class="band band--dark"><div class="wrap section">
-  <div class="section__head reveal"><div>${eyebrow('Our partners', true)}<h2>People you can talk to.</h2></div>${btn('/people/', `Meet all ${team.length} of our team ${icon('arrow')}`, 'ghost')}</div>
+  <div class="section__head reveal"><div>${eyebrow('Our partners', true)}<h2>The partners leading our teams</h2></div>${btn('/people/', `Meet all ${team.length} of our team ${icon('arrow')}`, 'ghost')}</div>
   <div class="people-grid people-grid--dark">${partners.map(personCard).join('')}</div>
 </div></section>
 
@@ -487,7 +465,7 @@ emit('/people/', layout({
   title: 'Our people | Brewer Harding & Rowe Solicitors',
   description: `Meet the ${team.length} solicitors, conveyancers and legal professionals at Brewer Harding & Rowe in Barnstaple, Bideford and Braunton.`,
   path: '/people/',
-  body: `${pageHero({ eyebrowText: 'Our people', title: 'Find an expert', lede: 'Local lawyers who explain things clearly and see your matter through. Filter by area of law or office.', crumbsItems: [{ t: 'People' }] })}
+  body: `${pageHero({ eyebrowText: 'Our people', title: 'Find an expert', lede: 'Experienced local lawyers who explain things clearly and see your matter through. Filter by area of law or office.', crumbsItems: [{ t: 'People' }] })}
   <section class="section wrap" data-filter-scope>
     <div class="filters" role="group" aria-label="Filter by area of law">
       <button class="chip" aria-pressed="true" data-filter="*">Everyone <span>${team.length}</span></button>
@@ -530,7 +508,7 @@ for (const p of team) {
     ${btn('#callback', `Request a callback ${icon('arrow')}`, 'primary', ' data-block')}
   </div></aside>
 </div>
-${colleagues.length ? `<section class="band band--tint"><div class="wrap section"><h2 class="reveal">Works alongside</h2><div class="people-grid">${colleagues.map(personCard).join('')}</div></div></section>` : ''}
+${colleagues.length ? `<section class="band band--tint"><div class="wrap section"><h2 class="reveal">Colleagues in the same team</h2><div class="people-grid">${colleagues.map(personCard).join('')}</div></div></section>` : ''}
 <div class="wrap section section--tight">${callbackForm(p.depts[0] || '', { heading: `Speak to ${p.first} or the team.` })}</div>`;
   emit(p.url, layout({
     title: `${p.name}, ${p.role} | Brewer Harding & Rowe Solicitors`,
@@ -650,7 +628,7 @@ for (const [name, path, cr] of mdPages) {
 // 404
 emit('/404.html', layout({
   title: 'Page not found | Brewer Harding & Rowe', description: 'Page not found.', path: '/404.html',
-  body: `${pageHero({ eyebrowText: '404', title: 'We can’t find that page', lede: 'It may have moved when we updated our website. Try one of these instead.' })}
+  body: `${pageHero({ eyebrowText: '404', title: 'Sorry, we can’t find that page', lede: 'It may have moved when we updated our website. Try one of our services below, or call us on 01271 342271.' })}
   <section class="section wrap"><div class="service-grid">${services.map((s) => `<a class="service-card reveal" href="${s.url}"><span class="service-card__body"><strong>${esc(s.title)}</strong><span class="link-arrow">Go ${icon('arrow')}</span></span></a>`).join('')}</div></section>`,
 }));
 
