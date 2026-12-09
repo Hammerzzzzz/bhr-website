@@ -32,7 +32,7 @@ Node 18+ is required. There are no npm packages to install.
 
 Images and PDF guides are downloaded from the current brewerhardingrowe.com by `scripts/fetch-images.mjs` (it skips files that already exist). The Render build runs this automatically, but **before the old site is switched off, run `npm run images` locally and commit `public/`** so the new site no longer depends on it.
 
-Service photos are shown with a navy/seafoam duotone treatment in CSS, so mixed stock imagery looks consistent with the brand. Team photos are shown in natural colour. If an image is missing, people show their initials and other images fall back to brand colour.
+Service areas use an ownable pattern system rather than stock photography: `scripts/lib/patterns.mjs` generates one SVG per service (navy ground, seafoam line work, a single amber accent) into `/patterns/` at build time — roofs for property, interlocking rings for Wills, paired arcs for family, converging lines for disputes, growth rings for probate, a cross grid for medical negligence, rising steps for employment and building blocks for business. Edit a motif there to change it everywhere. Team photos are shown in natural colour. If an image is missing, people show their initials and other images fall back to brand colour.
 
 ## Deploying on Render
 

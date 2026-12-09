@@ -6,6 +6,7 @@ import { readFile, writeFile, mkdir, readdir, cp, rm, access } from 'node:fs/pro
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { markdown, parseFrontMatter, esc, slugify } from './lib/markdown.mjs';
+import { patternSVG } from './lib/patterns.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(root, 'dist');
@@ -79,8 +80,7 @@ const icon = (name, cls = '') => {
 const photo = (p, size = 'Thumb', cls = '') =>
   `<span class="avatar ${cls}" data-initials="${esc(p.initials)}"><img src="/images/Experts/${p.id}_${size}.jpg" alt="${esc(p.name)}" loading="lazy" decoding="async" width="${size === 'Thumb' ? 240 : 600}" height="${size === 'Thumb' ? 240 : 720}"></span>`;
 
-const duo = (file, alt = '', cls = '') =>
-  `<span class="duo ${cls}"><img src="/images/${file}" alt="${esc(alt)}" loading="lazy" decoding="async"></span>`;
+const pattern = (s, cls = '') => `<span class="pattern ${cls}"><img src="/patterns/${s.slug}.svg" alt="" loading="lazy" decoding="async"></span>`;
 
 const eyebrow = (t, dark = false) => `<p class="eyebrow${dark ? ' eyebrow--dark' : ''}">${esc(t)}</p>`;
 
@@ -331,7 +331,7 @@ const emit = (path, html) => out.push({ path, html });
     <div class="finder__panels">
       ${services.map((s, i) => `
       <div class="finder__panel" role="tabpanel" id="panel-${s.slug}" aria-labelledby="tab-${s.slug}"${i ? ' hidden' : ''}>
-        ${duo(s.homeImage, '', 'finder__img')}
+        ${pattern(s, 'finder__img')}
         <div class="finder__body">
           <p class="eyebrow eyebrow--dark">${esc(s.group)}</p>
           <h3>${esc(s.title)}</h3>
@@ -408,7 +408,7 @@ emit('/services/', layout({
   path: '/services/',
   body: `${pageHero({ eyebrowText: 'Services', title: 'How we can help', lede: 'Experience and expertise across personal, business and agricultural law — so the right person deals with your case.', crumbsItems: [{ t: 'Services' }] })}
   <section class="section wrap"><div class="service-grid">${services.map((s) => `
-    <a class="service-card reveal" href="${s.url}">${duo(s.homeImage, '', 'service-card__img')}
+    <a class="service-card reveal" href="${s.url}">${pattern(s, 'service-card__img')}
       <span class="service-card__body"><span class="eyebrow">${esc(s.group)}</span><strong>${esc(s.title)}</strong><span>${esc(s.strap)}</span><span class="link-arrow">Learn more ${icon('arrow')}</span></span></a>`).join('')}</div></section>
   <div class="wrap section section--tight">${callbackForm()}</div>`,
 }));
@@ -420,7 +420,7 @@ for (const s of services) {
   const body = `
 ${pageHero({
   eyebrowText: s.group, title: esc(s.title), lede: s.strap, crumbsItems: [{ t: 'Services', u: '/services/' }, { t: s.title }], cls: 'page-hero--service',
-  aside: `<div class="page-hero__media rise">${duo(s.image, '')}<div class="float-card"><span class="eyebrow eyebrow--dark">${esc(s.offer)}</span><p>${esc(s.highlight)}</p>${btn('#callback', `${esc(s.cta)} ${icon('arrow')}`)}</div></div>`,
+  aside: `<div class="page-hero__media rise">${pattern(s, 'pattern--hero')}<div class="float-card"><span class="eyebrow eyebrow--dark">${esc(s.offer)}</span><p>${esc(s.highlight)}</p>${btn('#callback', `${esc(s.cta)} ${icon('arrow')}`)}</div></div>`,
 })}
 <div class="wrap section with-aside">
   <article class="prose-wrap">
@@ -451,7 +451,7 @@ ${s.testimonials.length ? `<section class="section wrap"><div class="section__he
 
 <div class="wrap section section--tight">${callbackForm(s.slug, { heading: `Talk to our ${s.short.toLowerCase()} team.` })}</div>
 
-<section class="section wrap"><h2 class="reveal">Related services</h2><div class="service-grid service-grid--3">${related.map((r) => `<a class="service-card reveal" href="${r.url}">${duo(r.homeImage, '', 'service-card__img')}<span class="service-card__body"><span class="eyebrow">${esc(r.group)}</span><strong>${esc(r.title)}</strong><span class="link-arrow">Learn more ${icon('arrow')}</span></span></a>`).join('')}</div></section>`;
+<section class="section wrap"><h2 class="reveal">Related services</h2><div class="service-grid service-grid--3">${related.map((r) => `<a class="service-card reveal" href="${r.url}">${pattern(r, 'service-card__img')}<span class="service-card__body"><span class="eyebrow">${esc(r.group)}</span><strong>${esc(r.title)}</strong><span class="link-arrow">Learn more ${icon('arrow')}</span></span></a>`).join('')}</div></section>`;
   emit(s.url, layout({
     title: `${s.title} Solicitors in North Devon | Brewer Harding & Rowe`,
     description: `${s.strap}. ${s.highlight}`,
@@ -637,6 +637,8 @@ await rm(DIST, { recursive: true, force: true });
 await mkdir(DIST, { recursive: true });
 if (await exists(join(root, 'public'))) await cp(join(root, 'public'), DIST, { recursive: true });
 await cp(join(root, 'src/assets'), join(DIST, 'assets'), { recursive: true });
+await mkdir(join(DIST, 'patterns'), { recursive: true });
+for (const s of services) await writeFile(join(DIST, 'patterns', `${s.slug}.svg`), patternSVG(s.slug));
 for (const { path, html } of out) {
   const file = path.endsWith('.html') ? join(DIST, path) : join(DIST, path, 'index.html');
   await mkdir(dirname(file), { recursive: true });
