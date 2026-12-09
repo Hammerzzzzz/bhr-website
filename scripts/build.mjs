@@ -284,6 +284,36 @@ ${footer()}
 </body>
 </html>`;
 
+
+// ---------- North Devon map (hero) ----------
+const map = JSON.parse(await readFile(join(root, 'scripts/lib/devon-map.json'), 'utf8'));
+const devonMap = () => {
+  const pin = (slug, i, dx, anchor, dy = 8) => {
+    const o = site.offices.find((x) => x.slug === slug);
+    const [x, y] = map.places[slug];
+    return `<a class="map-pin" href="/offices/#${slug}" style="--d:${1.5 + i * 0.25}s" aria-label="${esc(o.name)} office, ${esc(o.street)}, ${esc(o.phone)}">
+      <circle class="map-pin__ring" cx="${x}" cy="${y}" r="15"/>
+      <circle class="map-pin__dot" cx="${x}" cy="${y}" r="9"/>
+      <text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}">${esc(o.name)}</text>
+    </a>`;
+  };
+  const [cx, cy] = map.places.combe;
+  return `<figure class="devon">
+  <svg viewBox="0 0 ${map.W} ${map.H}" role="img" aria-labelledby="map-title">
+    <title id="map-title">Map of the North Devon coast showing our offices in Barnstaple, Bideford and Braunton</title>
+    <text class="map-sea" x="${map.labels.channel[0]}" y="${map.labels.channel[1]}">Bristol Channel</text>
+    <text class="map-sea" x="${map.labels.bay[0]}" y="${map.labels.bay[1]}">Bideford Bay</text>
+    <path class="map-land" d="${map.land}"/>
+    <path class="map-coast" d="${map.coast}" pathLength="1"/>
+    <g class="map-origin" style="--d:2.4s"><circle cx="${cx}" cy="${cy}" r="7"/><text text-anchor="end" x="${cx - 4}" y="${cy - 44}">Combe Martin</text><text class="map-small" text-anchor="end" x="${cx - 4}" y="${cy - 20}">where we began, late 1700s</text></g>
+    ${pin('braunton', 0, -22, 'end')}
+    ${pin('barnstaple', 1, 6, 'end', 46)}
+    ${pin('bideford', 2, 24, 'start')}
+  </svg>
+  <figcaption>${site.offices.map((o) => `<a href="${tel(o.phone)}"><span>${esc(o.name)}</span><strong>${esc(o.phone)}</strong></a>`).join('')}</figcaption>
+</figure>`;
+};
+
 // ---------- pages ----------
 const out = [];
 const emit = (path, html) => out.push({ path, html });
@@ -291,7 +321,6 @@ const emit = (path, html) => out.push({ path, html });
 // HOME
 {
   const heroServices = ['conveyancing-property', 'wills-trusts', 'divorce-family', 'business-law'].map((k) => svc[k]);
-  const mosaic = ['TobyBarnes', 'EmilySouch', 'TimWatson', 'JustinWallace', 'AndrewWoo', 'GregCloke'].map((id) => byId[id]);
   const partners = team.filter((p) => p.partner);
   const body = `
 <section class="hero">
@@ -306,18 +335,7 @@ const emit = (path, html) => out.push({ path, html });
       <div class="actions">${btn('#finder', `Find the right lawyer ${icon('arrow')}`)}${btn(tel(site.mainPhone), `${icon('phone')} Call ${site.mainPhone}`, 'ghost')}</div>
       <dl class="hero__stats">${site.stats.filter((s) => s.value !== '8').map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}</dl>
     </div>
-    <div class="hero__visual" aria-hidden="true">
-      <div class="mosaic">${mosaic.map((p) => photo(p, 'Profile', 'mosaic__item')).join('')}</div>
-      <div class="cards">${heroServices.map((s, i) => `
-        <a class="hcard" href="${s.url}" tabindex="-1" style="--i:${i}">
-          <span class="hcard__top"><span>${esc(s.hook[0].toUpperCase() + s.hook.slice(1))}</span><span>0${i + 1} / 04</span></span>
-          <span class="hcard__title">${esc(s.title)}</span>
-          <span class="hcard__fact">${icon('check')}<span>${esc(s.highlight)}</span></span>
-          <span class="hcard__foot"><span>Led by <strong>${esc(s.leadText)}</strong></span><span class="hcard__go">${icon('arrow')}</span></span>
-        </a>`).join('')}
-        <span class="cards__bar"><span></span></span>
-      </div>
-    </div>
+    <div class="hero__visual">${devonMap()}</div>
   </div>
 </section>
 
