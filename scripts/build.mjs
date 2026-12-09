@@ -174,9 +174,8 @@ const nav = () => `
 </div></div>
 <header class="site-header" data-header>
   <div class="wrap"><div class="navbar">
-    <a class="brand" href="/" aria-label="Brewer Harding &amp; Rowe Solicitors, home">
-      <span class="brand__mark" aria-hidden="true">BHR</span>
-      <span class="brand__word"><strong>Brewer Harding &amp; Rowe</strong> <span>Solicitors</span></span>
+    <a class="brand" href="/">
+      <img class="brand__logo" src="/images/footer-logo.svg" alt="Brewer Harding &amp; Rowe Solicitors — home" width="47" height="56">
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr">Menu</span>${icon('menu', 'i-open')}${icon('close', 'i-close')}</button>
     <nav id="site-nav" class="nav" aria-label="Main">
@@ -212,7 +211,7 @@ const footer = () => `
     </div>
     <div class="footer__cols">
       <div class="footer__brand">
-        <span class="brand__word"><strong>Brewer Harding &amp; Rowe</strong> <span>Solicitors</span></span>
+        <img class="footer__logo" src="/images/footer-logo.svg" alt="Brewer Harding &amp; Rowe Solicitors" width="80" height="96" loading="lazy">
         <p>${site.offices.map((o) => `${esc(o.name)}: ${esc(o.street)}, ${esc(o.postcode)}`).join('<br>')}</p>
         <p><a href="mailto:${site.email}">${icon('mail')} ${esc(site.email)}</a></p>
         <p class="social"><a href="${site.social.facebook}" target="_blank" rel="noopener">Facebook</a> · <a href="${site.social.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
