@@ -157,7 +157,7 @@ p { margin: 0; }
 .pattern { position: relative; display: block; overflow: hidden; background: var(--navy); }
 .pattern img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .service-card:hover .pattern img, .finder__panel:hover .pattern img { transform: scale(1.05); }
-.page-hero__media .pattern { aspect-ratio: 4 / 3; border-radius: var(--r-md); border: 1px solid rgba(255, 255, 255, .12); }
+.page-hero__media .pattern { aspect-ratio: 3 / 2; border-radius: var(--r-md); border: 1px solid rgba(255, 255, 255, .12); }
 
 
 /* ---------- marquee ---------- */
@@ -184,8 +184,8 @@ p { margin: 0; }
 .finder__tab strong { display: block; font-size: 19px; font-weight: 500; line-height: 1.2; margin-top: 6px; letter-spacing: -0.01em; }
 .finder__tab:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--sea); }
 .finder__tab[aria-selected="true"] { background: var(--navy); color: var(--white); border-color: var(--navy); }
-.finder__panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; display: grid; grid-template-rows: 180px auto; animation: fadeUp .45s var(--ease); }
-.finder__img { height: 180px; }
+.finder__panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; display: grid; grid-template-rows: auto auto; animation: fadeUp .45s var(--ease); }
+.finder__img { aspect-ratio: 3 / 1; }
 .finder__body { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
 .finder__body .eyebrow { margin: 0; align-self: flex-start; }
 .finder__body h3 { font-size: 36px; font-weight: 300; }
@@ -400,7 +400,7 @@ tbody tr:nth-child(even) { background: var(--mist); }
 .service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .service-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; text-decoration: none; color: var(--navy); transition: transform .35s var(--ease), box-shadow .35s, border-color .25s; }
 .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--sea); color: var(--navy); }
-.service-card__img { aspect-ratio: 16 / 9; }
+.service-card__img { aspect-ratio: 3 / 2; }
 .service-card__body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .service-card__body .eyebrow { margin: 0 0 6px; align-self: flex-start; font-size: 12px; padding: 4px 10px; }
 .service-card__body strong { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }

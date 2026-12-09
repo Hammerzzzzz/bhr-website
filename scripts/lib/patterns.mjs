@@ -5,6 +5,9 @@
 // half circle and triangle — set at large scale, cropped by the frame and
 // colour-blocked from the brand palette. Each area of law has its own
 // composition and lead colour, so the set reads as one family.
+// Rule: every edge, centre and radius snaps to a whole or half module (100 px),
+// and every frame shows whole modules: cards and heroes use 3:2 (6 × 4),
+// banners 3:1 (the middle 6 × 2), so the grid is never cut mid-cell.
 //
 // Palette: navy and seafoam from the logo; amber, sky and teal from the
 // firm's existing site; mist as the light ground.
@@ -48,10 +51,10 @@ const compositions = {
   'wills-trusts': {
     ground: C.mist,
     draw: () => [
-      `<defs><clipPath id="w-clip"><circle cx="760" cy="400" r="300"/></clipPath></defs>`,
-      circle(760, 400, 300, C.sea),
-      circle(460, 400, 300, C.navy),
-      `<g clip-path="url(#w-clip)">${circle(460, 400, 300, C.amber)}</g>`,
+      `<defs><clipPath id="w-clip"><circle cx="800" cy="400" r="300"/></clipPath></defs>`,
+      circle(800, 400, 300, C.sea),
+      circle(500, 400, 300, C.navy),
+      `<g clip-path="url(#w-clip)">${circle(500, 400, 300, C.amber)}</g>`,
       quarter(1200, 0, 200, -1, 1, C.navy),
     ].join(''),
   },
@@ -59,9 +62,9 @@ const compositions = {
   'divorce-family': {
     ground: C.navy,
     draw: () => [
-      halfV(520, 400, 300, -1, C.sea),
-      halfV(680, 400, 300, 1, C.sky),
-      circle(600, 400, 36, C.amber),
+      halfV(500, 400, 300, -1, C.sea),
+      halfV(700, 400, 300, 1, C.sky),
+      circle(600, 400, 50, C.amber),
       quarter(0, 800, 200, 1, -1, C.deep),
     ].join(''),
   },
@@ -69,20 +72,20 @@ const compositions = {
   'dispute-resolution': {
     ground: C.mist,
     draw: () => [
-      tri([[0, 60], [0, 740], [560, 400]], C.navy),
-      tri([[1200, 60], [1200, 740], [640, 400]], C.amber),
-      `<rect x="572" y="372" width="56" height="56" fill="${C.sea}" transform="rotate(45 600 400)"/>`,
+      tri([[0, 100], [0, 700], [500, 400]], C.navy),
+      tri([[1200, 100], [1200, 700], [700, 400]], C.amber),
+      circle(600, 400, 50, C.sea),
     ].join(''),
   },
   // Rings of growth — what passes from one generation to the next.
   'probate-estate-administration': {
     ground: C.navy,
     draw: () => [
-      quarter(1200, 800, 880, -1, -1, C.teal),
-      quarter(1200, 800, 700, -1, -1, C.navy),
-      quarter(1200, 800, 520, -1, -1, C.sea),
-      quarter(1200, 800, 340, -1, -1, C.navy),
-      quarter(1200, 800, 160, -1, -1, C.amber),
+      quarter(1200, 800, 800, -1, -1, C.teal),
+      quarter(1200, 800, 600, -1, -1, C.navy),
+      quarter(1200, 800, 400, -1, -1, C.sea),
+      quarter(1200, 800, 200, -1, -1, C.navy),
+      quarter(1200, 800, 100, -1, -1, C.amber),
     ].join(''),
   },
   // A cross built from modules, with care at its centre.
@@ -94,7 +97,7 @@ const compositions = {
       rect(600, 200, 200, 200, C.sky),
       rect(800, 200, 200, 200, C.navy),
       rect(600, 400, 200, 200, C.navy),
-      quarter(0, 800, 260, 1, -1, C.amber),
+      quarter(0, 800, 300, 1, -1, C.amber),
       quarter(1200, 800, 200, -1, -1, C.sea),
     ].join(''),
   },
@@ -102,10 +105,10 @@ const compositions = {
   'employment-law': {
     ground: C.navy,
     draw: () => [
-      rect(200, 680, 200, 120, C.deep),
-      rect(400, 560, 200, 240, C.teal),
-      rect(600, 440, 200, 360, C.sea),
-      rect(800, 320, 200, 480, C.sea),
+      rect(200, 600, 200, 200, C.deep),
+      rect(400, 500, 200, 300, C.teal),
+      rect(600, 400, 200, 400, C.sea),
+      rect(800, 300, 200, 500, C.sea),
       rect(1000, 200, 200, 600, C.amber),
       quarter(200, 0, 200, -1, 1, C.sky),
     ].join(''),
