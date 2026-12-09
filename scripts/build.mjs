@@ -312,7 +312,12 @@ const emit = (path, html) => out.push({ path, html });
         <ul>${[["conveyancing-property", "Buying or selling a property"], ["wills-trusts", "Making a Will or Lasting Power of Attorney"], ["divorce-family", "Separation or divorce"], ["probate-estate-administration", "Dealing with an estate after a death"], ["dispute-resolution", "Resolving a dispute"], ["medical-negligence", "A medical negligence claim"], ["employment-law", "A problem at work"], ["business-law", "Advice for my business"]].map(([k, label]) => `<li><a href="${svc[k].url}">${esc(label)}${icon('arrow')}</a></li>`).join('')}</ul>
       </nav>
     </div>
-    <dl class="hero__stats">${site.stats.filter((s) => s.value !== '8').map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}</dl>
+    <ul class="proof">
+      <li><a class="proof__item" href="/about/"><svg class="proof__glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M0,40 L0,0 A40,40 0 0 1 40,40 Z" fill="#86C3B9"/><circle cx="30" cy="10" r="10" fill="#29ABE2"/></svg><span class="proof__big">Since the 1700s</span><span class="proof__text">Founded in Combe Martin and trusted by local families for generations.</span><span class="proof__link">Our history ${icon('arrow')}</span></a></li>
+      <li><a class="proof__item" href="/offices/"><svg class="proof__glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M0,40 L20,20 L40,40 Z" fill="#FAAF40"/><rect x="0" y="0" width="20" height="20" fill="#86C3B9"/></svg><span class="proof__big">3 offices, 72 people</span><span class="proof__text">Barnstaple, Bideford and Braunton — always a specialist close by.</span><span class="proof__link">Find your office ${icon('arrow')}</span></a></li>
+      <li><a class="proof__item" href="/costs/conveyancing/"><svg class="proof__glyph" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="20" width="20" height="20" fill="#86C3B9"/><rect x="20" y="0" width="20" height="40" fill="#FAAF40"/></svg><span class="proof__big">Published prices</span><span class="proof__text">Clear fees for conveyancing, probate and employment matters, with fixed fees wherever possible.</span><span class="proof__link">See our prices ${icon('arrow')}</span></a></li>
+      <li><a class="proof__item" href="/accreditation/"><svg class="proof__glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M20,0 A20,20 0 0 0 20,40 Z" fill="#86C3B9"/><path d="M20,0 A20,20 0 0 1 20,40 Z" fill="#29ABE2"/></svg><span class="proof__big">Independently accredited</span><span class="proof__text">Lexcel, Conveyancing Quality Scheme, Family Law Quality Scheme and STEP.</span><span class="proof__link">Our accreditations ${icon('arrow')}</span></a></li>
+    </ul>
   </div>
 </section>
 
