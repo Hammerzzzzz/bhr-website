@@ -45,7 +45,7 @@ const compositions = {
       rect(600, 400, 600, 400, C.sea),
       tri([[600, 400], [900, 100], [1200, 400]], C.amber),
       rect(800, 600, 200, 200, C.navy),
-    ].join(''),
+    ],
   },
   // Two lives joined — the overlap is what a Will protects.
   'wills-trusts': {
@@ -56,7 +56,7 @@ const compositions = {
       circle(500, 400, 300, C.navy),
       `<g clip-path="url(#w-clip)">${circle(500, 400, 300, C.amber)}</g>`,
       quarter(1200, 0, 200, -1, 1, C.navy),
-    ].join(''),
+    ],
   },
   // Two halves, apart but in balance.
   'divorce-family': {
@@ -66,7 +66,7 @@ const compositions = {
       halfV(700, 400, 300, 1, C.sky),
       circle(600, 400, 50, C.amber),
       quarter(0, 800, 200, 1, -1, C.deep),
-    ].join(''),
+    ],
   },
   // Two sides meeting at a point of resolution.
   'dispute-resolution': {
@@ -75,7 +75,7 @@ const compositions = {
       tri([[0, 100], [0, 700], [500, 400]], C.navy),
       tri([[1200, 100], [1200, 700], [700, 400]], C.amber),
       circle(600, 400, 50, C.sea),
-    ].join(''),
+    ],
   },
   // Rings of growth — what passes from one generation to the next.
   'probate-estate-administration': {
@@ -86,7 +86,7 @@ const compositions = {
       quarter(1200, 800, 400, -1, -1, C.sea),
       quarter(1200, 800, 200, -1, -1, C.navy),
       quarter(1200, 800, 100, -1, -1, C.amber),
-    ].join(''),
+    ],
   },
   // A cross built from modules, with care at its centre.
   'medical-negligence': {
@@ -99,7 +99,7 @@ const compositions = {
       rect(600, 400, 200, 200, C.navy),
       quarter(0, 800, 300, 1, -1, C.amber),
       quarter(1200, 800, 200, -1, -1, C.sea),
-    ].join(''),
+    ],
   },
   // Rising steps — working life and progression.
   'employment-law': {
@@ -111,7 +111,7 @@ const compositions = {
       rect(800, 300, 200, 500, C.sea),
       rect(1000, 200, 200, 600, C.amber),
       quarter(200, 0, 200, -1, 1, C.sky),
-    ].join(''),
+    ],
   },
   // Building blocks — structure that lets a business grow.
   'business-law': {
@@ -122,20 +122,26 @@ const compositions = {
       quarter(400, 400, 200, 1, -1, C.sky),
       rect(1000, 0, 200, 200, C.amber),
       rect(600, 600, 200, 200, C.teal),
-    ].join(''),
+    ],
   },
 };
 
 export const patternSlugs = Object.keys(compositions);
 
-export function patternSVG(slug) {
+// animate: tag each shape so the page can build it in, in order.
+export function patternSVG(slug, { animate = false, id = '' } = {}) {
   const comp = compositions[slug];
   if (!comp) throw new Error(`No composition for ${slug}`);
   const light = comp.ground === C.mist;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">
+  let i = 0;
+  const shapes = comp.draw().map((el) => {
+    if (!animate || el.startsWith('<defs')) return el;
+    return el.replace(/^<(\w+)/, (m, tag) => `<${tag} class="pt" style="--i:${i++}"`);
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"${animate ? ' aria-hidden="true" focusable="false"' : ''}>
 <rect width="${W}" height="${H}" fill="${comp.ground}"/>
 ${grid(light)}
-${comp.draw()}
+${id ? shapes.replace(/w-clip/g, `w-clip-${id}`) : shapes}
 </svg>
 `;
 }

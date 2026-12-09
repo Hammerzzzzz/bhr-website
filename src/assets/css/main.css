@@ -158,7 +158,15 @@ p { margin: 0; }
 .pattern { position: relative; display: block; overflow: hidden; background: var(--navy); }
 .pattern img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .service-card:hover .pattern img, .finder__panel:hover .pattern img { transform: scale(1.05); }
-.page-hero__media .pattern { aspect-ratio: 3 / 2; border-radius: var(--r-md); border: 1px solid rgba(255, 255, 255, .12); }
+/* service hero card: graphic stacked on the text panel */
+.svc-card { background: var(--white); color: var(--navy); border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 60px -28px rgba(0, 20, 40, .6); animation-delay: .1s; }
+.svc-card__art { aspect-ratio: 3 / 2; }
+.svc-card__art svg { display: block; width: 100%; height: 100%; }
+.svc-card__body { padding: 24px 28px 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.svc-card__body .eyebrow { margin: 0; color: var(--sea-dark); border-color: var(--line); }
+.svc-card__body p { font-size: 17px; }
+.pt { transform-box: fill-box; transform-origin: center; animation: ptIn .9s var(--ease) both; animation-delay: calc(.35s + var(--i) * .14s); }
+@keyframes ptIn { from { opacity: 0; transform: translateY(40px) scale(.92); } to { opacity: 1; transform: none; } }
 
 
 /* ---------- marquee ---------- */
@@ -335,7 +343,7 @@ p { margin: 0; }
 .float-card { position: absolute; left: -32px; right: 32px; bottom: -36px; background: var(--white); color: var(--navy); border-radius: 22px; padding: 22px; box-shadow: 0 30px 60px -24px rgba(0, 20, 40, .55); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .float-card .eyebrow { margin: 0; }
 .float-card p { font-size: 16px; }
-.page-hero--service .page-hero__inner { padding-bottom: 96px; }
+.page-hero--service .page-hero__inner { padding-bottom: 72px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .page-hero--person .actions, .page-hero .actions { margin-top: 28px; }
 .profile-photo { max-width: 420px; justify-self: end; width: 100%; }
@@ -490,5 +498,4 @@ tbody tr:nth-child(even) { background: var(--mist); }
   .callbar__primary { background: var(--sea); color: var(--navy) !important; }
   .callbar.is-hidden { transform: translateY(120%); }
   .float-card { position: relative; left: 0; right: 0; bottom: 0; margin-top: -40px; margin-inline: 12px; }
-  .page-hero--service .page-hero__inner { padding-bottom: 48px; }
 }

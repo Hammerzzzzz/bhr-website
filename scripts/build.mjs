@@ -420,7 +420,7 @@ for (const s of services) {
   const body = `
 ${pageHero({
   eyebrowText: s.group, title: esc(s.title), lede: s.strap, crumbsItems: [{ t: 'Services', u: '/services/' }, { t: s.title }], cls: 'page-hero--service',
-  aside: `<div class="page-hero__media rise">${pattern(s, 'pattern--hero')}<div class="float-card"><span class="eyebrow eyebrow--dark">${esc(s.offer)}</span><p>${esc(s.highlight)}</p>${btn('#callback', `${esc(s.cta)} ${icon('arrow')}`)}</div></div>`,
+  aside: `<div class="svc-card rise"><div class="svc-card__art">${patternSVG(s.slug, { animate: true, id: 'hero' })}</div><div class="svc-card__body"><span class="eyebrow eyebrow--dark">${esc(s.offer)}</span><p>${esc(s.highlight)}</p>${btn('#callback', `${esc(s.cta)} ${icon('arrow')}`)}</div></div>`,
 })}
 <div class="wrap section with-aside">
   <article class="prose-wrap">
