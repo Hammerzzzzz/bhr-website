@@ -52,8 +52,5 @@ The callback form posts JSON to `formEndpoint` in `src/data/site.json` (for exam
 
 - [ ] Set `formEndpoint` in `src/data/site.json` so enquiries arrive without relying on the visitor’s email app
 - [ ] Add office opening hours (`hours` in `site.json`) — currently shown as a placeholder
-- [ ] Replace the SRA link in the footer with the official **SRA digital badge** embed code (required by the SRA Transparency Rules)
-- [ ] Add the **Community & Social Responsibility** policy (from the old site) if it should stay public
-- [ ] Confirm whether staff should show individual email addresses (currently the general `email@bhrlaw.co.uk`)
 - [ ] Run `npm run images` and commit `public/`
 - [ ] Point the domain at Render and check a few old URLs redirect correctly

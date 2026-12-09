@@ -317,7 +317,7 @@ p { margin: 0; }
 .footer__brand p + p { margin-top: 12px; }
 .footer__legal { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, .12); padding: 24px 0 32px; font-size: 13px; line-height: 1.6; }
 .footer__legal p { flex: 1 1 600px; }
-.sra-badge a { display: inline-block; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 12px; color: var(--white); }
+.sra-badge { width: 200px; flex: none; }
 .callbar { display: none; }
 
 /* ---------- inner pages ---------- */

@@ -117,10 +117,10 @@ services:
         destination: /terms/
       - type: redirect
         source: /CommunitySocialResponsibility.aspx
-        destination: /policies/
+        destination: /community/
       - type: redirect
         source: /communitysocialresponsibility.aspx
-        destination: /policies/
+        destination: /community/
       - type: redirect
         source: /Search.aspx
         destination: /people/

@@ -190,6 +190,7 @@ const nav = () => `
             <a href="/about/"><strong>Our firm</strong><span>200+ years in North Devon</span></a>
             <a href="/accreditation/"><strong>Accreditation</strong><span>Lexcel, CQS, STEP and more</span></a>
             <a href="/testimonials/"><strong>Testimonials</strong><span>What our clients say</span></a>
+            <a href="/community/"><strong>Community</strong><span>Our social responsibility</span></a>
             <a href="/careers/"><strong>Careers</strong><span>Join our growing team</span></a>
           </div></div>
         </li>
@@ -217,14 +218,14 @@ const footer = () => `
       </div>
       <div><h3>Services</h3><ul>${services.map((s) => `<li><a href="${s.url}">${esc(s.title)}</a></li>`).join('')}</ul></div>
       <div><h3>Firm</h3><ul>
-        <li><a href="/about/">About us</a></li><li><a href="/people/">Our people</a></li><li><a href="/offices/">Offices</a></li><li><a href="/news/">Insights</a></li><li><a href="/testimonials/">Testimonials</a></li><li><a href="/careers/">Careers</a></li></ul></div>
+        <li><a href="/about/">About us</a></li><li><a href="/people/">Our people</a></li><li><a href="/offices/">Offices</a></li><li><a href="/news/">Insights</a></li><li><a href="/testimonials/">Testimonials</a></li><li><a href="/community/">Community</a></li><li><a href="/careers/">Careers</a></li></ul></div>
       <div><h3>Information</h3><ul>
         <li><a href="/accreditation/">Accreditation</a></li><li><a href="/policies/">Regulation &amp; complaints</a></li><li><a href="/privacy/">Privacy notice</a></li><li><a href="/terms/">Website terms</a></li>
         <li><a href="/costs/conveyancing/">Conveyancing costs</a></li><li><a href="/costs/probate/">Probate costs</a></li><li><a href="/costs/employment/">Employment costs</a></li></ul></div>
     </div>
     <div class="footer__legal">
       <p>Brewer Harding &amp; Rowe is the trading name of ${esc(site.legalName)}, a Limited Liability Partnership registered in England &amp; Wales (No. ${site.registration.llp}). Registered office: ${esc(site.registration.registeredOffice)}. Authorised and regulated by the Solicitors Regulation Authority (SRA No. ${site.registration.sra}). VAT reg. ${site.registration.vat}. The term “Partner” denotes a member of the LLP.</p>
-      <div class="sra-badge"><!-- SRA digital badge: replace this block with the embed code from the SRA (required by SRA Transparency Rules) --><a href="https://www.sra.org.uk/consumers/register/" target="_blank" rel="noopener">Regulated by the SRA · ${site.registration.sra}</a></div>
+      <div class="sra-badge"><!-- Start of SRA Digital Badge code --><div style="max-width:200px;max-height:120px;margin:0 auto;"><div style="position:relative;padding-bottom:59.1%;height:auto;overflow:hidden;"><iframe title="SRA digital badge" frameborder="0" scrolling="no" allowTransparency="true" src="https://cdn.yoshki.com/iframe/55849r.html" style="border:0px;margin:0px;padding:0px;background-color:transparent;top:0px;left:0px;width:100%;height:100%;position:absolute;"></iframe></div></div><!-- End of SRA Digital Badge code --></div>
     </div>
   </div>
 </footer>
@@ -593,6 +594,7 @@ const mdPages = [
   ['careers', '/careers/', [{ t: 'Careers' }]],
   ['accreditation', '/accreditation/', [{ t: 'About', u: '/about/' }, { t: 'Accreditation' }]],
   ['policies', '/policies/', [{ t: 'Regulation & complaints' }]],
+  ['community', '/community/', [{ t: 'About', u: '/about/' }, { t: 'Community & social responsibility' }]],
   ['privacy', '/privacy/', [{ t: 'Privacy notice' }]],
   ['terms', '/terms/', [{ t: 'Website terms' }]],
   ['costs-conveyancing', '/costs/conveyancing/', [{ t: 'Services', u: '/services/' }, { t: 'Conveyancing costs' }]],

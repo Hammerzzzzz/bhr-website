@@ -16,7 +16,7 @@ const map = [
   ['/News.aspx', '/news/'], ['/ViewNews.aspx', '/news/'], ['/Contact.aspx', '/contact/'], ['/Careers.aspx', '/careers/'],
   ['/Testimonials.aspx', '/testimonials/'], ['/Accreditation.aspx', '/accreditation/'], ['/Policies.aspx', '/policies/'],
   ['/Complaints.aspx', '/policies/'], ['/Privacy.aspx', '/privacy/'], ['/TermsOfBusiness.aspx', '/terms/'],
-  ['/CommunitySocialResponsibility.aspx', '/policies/'], ['/Search.aspx', '/people/'],
+  ['/CommunitySocialResponsibility.aspx', '/community/'], ['/Search.aspx', '/people/'],
   ['/Cost_Guide_Conveyancing.aspx', '/costs/conveyancing/'], ['/Cost_Guide_Probate.aspx', '/costs/probate/'],
   ['/Cost_Guide_Employment.aspx', '/costs/employment/'],
   ...services.map((s) => [`/${s.old}.aspx`, `/services/${s.slug}/`]),
