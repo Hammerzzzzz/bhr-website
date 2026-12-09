@@ -584,6 +584,7 @@ tbody tr:nth-child(even) { background: var(--mist); }
   .section { padding-block: 64px; }
   .section--tight { padding-block: 8px 64px; }
   .utility { display: none; }
+  .marquee { display: none; }
   .brand__word { font-size: 16px; }
   .brand__logo { height: 52px; }
   .navbar { min-height: 72px; }
