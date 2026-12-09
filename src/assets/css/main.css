@@ -583,8 +583,7 @@ tbody tr:nth-child(even) { background: var(--mist); }
   .wrap { padding-inline: 20px; }
   .section { padding-block: 64px; }
   .section--tight { padding-block: 8px 64px; }
-  .utility__inner > span:first-child { display: none; }
-  .utility__phones { font-size: 13px; gap: 4px 14px; }
+  .utility { display: none; }
   .brand__word { font-size: 16px; }
   .brand__logo { height: 52px; }
   .navbar { min-height: 72px; }
