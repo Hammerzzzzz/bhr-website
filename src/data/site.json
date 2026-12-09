@@ -1,0 +1,110 @@
+{
+  "name": "Brewer Harding & Rowe",
+  "legalName": "Brewer Harding & Rowe Solicitors LLP",
+  "tagline": "Solicitors in North Devon since the 18th century",
+  "url": "https://www.brewerhardingrowe.com",
+  "email": "email@bhrlaw.co.uk",
+  "mainPhone": "01271 342271",
+  "formEndpoint": "",
+  "social": {
+    "facebook": "https://www.facebook.com/bhrsolicitors/",
+    "linkedin": "https://www.linkedin.com/company/brewerhardingrowe"
+  },
+  "offices": [
+    {
+      "slug": "barnstaple",
+      "name": "Barnstaple",
+      "street": "1 The Square",
+      "town": "Barnstaple",
+      "county": "Devon",
+      "postcode": "EX32 8LS",
+      "phone": "01271 342271",
+      "note": "Head and registered office",
+      "hours": ""
+    },
+    {
+      "slug": "bideford",
+      "name": "Bideford",
+      "street": "29 Bridgeland Street",
+      "town": "Bideford",
+      "county": "Devon",
+      "postcode": "EX39 2PT",
+      "phone": "01237 472666",
+      "note": "",
+      "hours": ""
+    },
+    {
+      "slug": "braunton",
+      "name": "Braunton",
+      "street": "6/8 Caen Street",
+      "town": "Braunton",
+      "county": "Devon",
+      "postcode": "EX33 1AA",
+      "phone": "01271 812033",
+      "note": "",
+      "hours": ""
+    }
+  ],
+  "accreditations": [
+    {
+      "name": "Lexcel",
+      "logo": "Lexcel-logo.svg",
+      "text": "The Law Society’s practice management standard, reassessed every year."
+    },
+    {
+      "name": "Conveyancing Quality Scheme",
+      "logo": "conveyancing-quality.svg",
+      "text": "All BHR conveyancers work within the Scheme and train and sit exams every year."
+    },
+    {
+      "name": "Family Law Quality Scheme",
+      "logo": "family-law.svg",
+      "text": "Our family team is accredited under the Law Society’s quality scheme."
+    },
+    {
+      "name": "STEP",
+      "logo": "step.svg",
+      "text": "Several of our Private Client team are STEP-qualified Trust and Estate Practitioners."
+    },
+    {
+      "name": "Agricultural Law Association",
+      "logo": "ala.svg",
+      "text": "Specialist advice for farms, estates and rural businesses."
+    },
+    {
+      "name": "Cyber Essentials",
+      "logo": "CyberEssentials.png",
+      "text": "Government-backed certification for protecting your data."
+    },
+    {
+      "name": "Certainty National Will Register",
+      "logo": "certainty.svg",
+      "text": "Wills we write can be registered so they are always found."
+    }
+  ],
+  "registration": {
+    "sra": "599486",
+    "llp": "OC385432",
+    "vat": "143 2442 01",
+    "registeredOffice": "1 The Square, Barnstaple, Devon, EX32 8LS",
+    "insurer": "Amtrust Europe Ltd"
+  },
+  "stats": [
+    {
+      "value": "200+",
+      "label": "years serving North Devon"
+    },
+    {
+      "value": "72",
+      "label": "people across three offices"
+    },
+    {
+      "value": "8",
+      "label": "specialist areas of law"
+    },
+    {
+      "value": "Lexcel",
+      "label": "Law Society accredited practice"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "bhr-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brewer Harding & Rowe Solicitors — static website",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "images": "node scripts/fetch-images.mjs",
+    "build": "node scripts/build.mjs",
+    "render-yaml": "node scripts/gen-render-yaml.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+  }
+}
