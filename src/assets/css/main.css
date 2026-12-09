@@ -93,7 +93,7 @@ p { margin: 0; }
 .navbar { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; background: rgba(11, 71, 122, .94); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgba(255, 255, 255, .12); border-radius: 22px; padding: 8px 10px 8px 8px; box-shadow: 0 12px 30px -16px rgba(0, 20, 40, .55); transition: background .3s; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); }
 .brand:hover { color: var(--white); }
-.brand__logo { display: block; height: 68px; width: auto; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
+.brand__logo { display: block; height: 62px; width: auto; }
 .brand__mark { width: 40px; height: 40px; border-radius: 50%; background: var(--sea); color: var(--navy); display: grid; place-items: center; font-weight: 700; font-size: 13px; letter-spacing: -0.04em; flex: none; }
 .brand__word { font-size: 20px; letter-spacing: -0.015em; white-space: nowrap; }
 .brand__word strong { font-weight: 600; }
@@ -577,7 +577,7 @@ tbody tr:nth-child(even) { background: var(--mist); }
   .utility__inner > span:first-child { display: none; }
   .utility__phones { font-size: 13px; gap: 4px 14px; }
   .brand__word { font-size: 16px; }
-  .brand__logo { height: 56px; }
+  .brand__logo { height: 52px; }
   .navbar { min-height: 72px; }
   .brand__word span { display: none; }
   .hero, .page-hero, .band, .marquee { margin-inline: 6px; }

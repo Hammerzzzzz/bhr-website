@@ -209,7 +209,7 @@ const nav = () => `
 <header class="site-header" data-header>
   <div class="wrap"><div class="navbar">
     <a class="brand" href="/">
-      <img class="brand__logo" src="/images/footer-logo.svg" alt="Brewer Harding &amp; Rowe Solicitors — home" width="47" height="56">
+      <img class="brand__logo" src="/images/logo-header.svg" alt="Brewer Harding &amp; Rowe Solicitors — home" width="70" height="62">
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr">Menu</span>${icon('menu', 'i-open')}${icon('close', 'i-close')}</button>
     <nav id="site-nav" class="nav" aria-label="Main">
@@ -746,6 +746,18 @@ await mkdir(DIST, { recursive: true });
 if (await exists(join(root, 'public'))) await cp(join(root, 'public'), DIST, { recursive: true });
 await cp(join(root, 'src/assets'), join(DIST, 'assets'), { recursive: true });
 await mkdir(join(DIST, 'patterns'), { recursive: true });
+// Header logo: the firm's stacked logo without "solicitors" (repeated in the
+// page itself), on a navy square tightened around the wordmark with equal margins.
+{
+  const src = join(root, 'public/images/footer-logo.svg');
+  if (await exists(src)) {
+    const svgText = await readFile(src, 'utf8');
+    const word = (svgText.match(/<path\b[^>]*fill="#fff"[^>]*\/>/) || [])[0];
+    if (word) {
+      await writeFile(join(DIST, 'images/logo-header.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77.26 68.76"><path fill="#003768" stroke="#fff" stroke-miterlimit="10" stroke-width=".763" d="M.38.38h76.49v68H.38z"/>${word}</svg>`);
+    } else console.warn('header logo: wordmark path not found in footer-logo.svg');
+  } else console.warn('header logo: public/images/footer-logo.svg missing (run npm run images)');
+}
 for (const slug of [...services.map((x) => x.slug), 'agriculture']) await writeFile(join(DIST, 'patterns', `${slug}.svg`), patternSVG(slug));
 for (const { path, html } of out) {
   const file = path.endsWith('.html') ? join(DIST, path) : join(DIST, path, 'index.html');
