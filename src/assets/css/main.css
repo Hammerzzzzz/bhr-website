@@ -527,6 +527,7 @@ tbody tr:nth-child(even) { background: var(--mist); }
 /* ---------- motion ---------- */
 @keyframes words { 0%, 21% { transform: translateY(0) } 25%, 46% { transform: translateY(-1.1em) } 50%, 71% { transform: translateY(-2.2em) } 75%, 96% { transform: translateY(-3.3em) } 100% { transform: translateY(-4.4em) } }
 @keyframes marquee { to { transform: translateX(-50%) } }
+@keyframes wordFade { 0% { opacity: 0 } 3%, 22% { opacity: 1 } 25%, 100% { opacity: 0 } }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(134, 195, 185, .55) } 50% { box-shadow: 0 0 0 8px rgba(134, 195, 185, 0) } }
 @keyframes rise { from { opacity: 0; transform: translateY(28px) } to { opacity: 1; transform: none } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
@@ -537,8 +538,16 @@ tbody tr:nth-child(even) { background: var(--mist); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
-  .rotator__track { animation: none !important; }
-  .marquee__track { animation: none !important; }
+  .rotator { position: relative; }
+  .rotator__track { animation: none !important; position: relative; height: 1.1em; }
+  .rotator__track span { position: absolute; inset: 0; opacity: 0; animation: wordFade 12s linear infinite !important; animation-duration: 12s !important; animation-iteration-count: infinite !important; }
+  .rotator__track span:nth-child(2) { animation-delay: 3s !important; }
+  .rotator__track span:nth-child(3) { animation-delay: 6s !important; }
+  .rotator__track span:nth-child(4) { animation-delay: 9s !important; }
+  .rotator__track span:nth-child(5) { display: none; }
+  .marquee__track { animation: none !important; width: auto; flex-wrap: wrap; justify-content: center; gap: 10px 32px; padding: 0 20px; white-space: normal; }
+  .marquee__track span[aria-hidden="true"] { display: none; }
+  .marquee__track span::before { margin-right: 10px; }
   .js .reveal { opacity: 1; transform: none; }
 }
 
