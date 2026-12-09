@@ -349,7 +349,7 @@ const emit = (path, html) => out.push({ path, html });
       <div class="quick rise" data-quick>
         <div class="quick__tabs" role="tablist" aria-label="Who needs help?">
           <button role="tab" id="qt-you" aria-controls="qp-you" aria-selected="true" type="button">For me</button>
-          <button role="tab" id="qt-biz" aria-controls="qp-biz" aria-selected="false" tabindex="-1" type="button">For my business</button>
+          <button role="tab" id="qt-biz" aria-controls="qp-biz" aria-selected="false" tabindex="-1" type="button">For business</button>
         </div>
         <ul role="tabpanel" id="qp-you" aria-labelledby="qt-you">${[
           ['/conveyancing-quote/', 'Buying or selling a property'], ['/services/wills-trusts/', 'Making a Will or Lasting Power of Attorney'],
