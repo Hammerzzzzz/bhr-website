@@ -18,6 +18,7 @@ const team = await json('src/data/team.json');
 const testimonials = await json('src/data/testimonials.json');
 const BASE = (process.env.SITE_URL || site.url).replace(/\/$/, '');
 const BUILD_ID = Date.now().toString(36);
+const NOINDEX = process.env.NOINDEX === 'true'; // preview deploys: keep out of search engines
 
 // ---------- derived data ----------
 for (const p of team) {
@@ -257,6 +258,7 @@ const layout = ({ title, description, path, body, ld = [], bodyClass = '' }) => 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+${NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n' : ''}
 <link rel="canonical" href="${BASE}${path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
@@ -646,6 +648,6 @@ for (const { path, html } of out) {
 }
 const urls = out.filter((o) => !o.path.endsWith('.html')).map((o) => o.path);
 await writeFile(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-await writeFile(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
+await writeFile(join(DIST, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 
 console.log(`build: ${out.length} pages → dist/`);

@@ -11,6 +11,9 @@ services:
         value: "20"
       - key: SITE_URL
         value: https://www.brewerhardingrowe.com
+      # Preview: keeps the site out of search engines. Set to "false" at go-live.
+      - key: NOINDEX
+        value: "true"
     headers:
       - path: /*
         name: X-Content-Type-Options

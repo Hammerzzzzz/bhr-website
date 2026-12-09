@@ -53,4 +53,5 @@ The callback form posts JSON to `formEndpoint` in `src/data/site.json` (for exam
 - [ ] Set `formEndpoint` in `src/data/site.json` so enquiries arrive without relying on the visitor’s email app
 - [ ] Add office opening hours (`hours` in `site.json`) — currently shown as a placeholder
 - [ ] Run `npm run images` and commit `public/`
+- [ ] Set `NOINDEX` to `false` in `render.yaml` (it currently hides the preview from search engines)
 - [ ] Point the domain at Render and check a few old URLs redirect correctly
